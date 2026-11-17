@@ -2,84 +2,215 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#16a34a">
-    <title>@yield('title', 'SI-UMKM Margacinta')</title>
-    <link rel="manifest" href="/manifest.json">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'GTI ERP') - Sistem ERP Manufaktur</title>
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
-    <script src="/js/pos-offline/db.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf0',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        .touch-action-manipulation { touch-action: manipulation; }
+        /* Pulse wave animation for Voice Recording */
+        @keyframes soundwave {
+            0%, 100% { height: 6px; }
+            50% { height: 26px; }
+        }
+        .animate-wave-1 { animation: soundwave 1s ease-in-out infinite; }
+        .animate-wave-2 { animation: soundwave 1.2s ease-in-out infinite 0.15s; }
+        .animate-wave-3 { animation: soundwave 0.8s ease-in-out infinite 0.3s; }
+        .animate-wave-4 { animation: soundwave 1.1s ease-in-out infinite 0.45s; }
+        .animate-wave-5 { animation: soundwave 0.9s ease-in-out infinite 0.2s; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col antialiased select-none">
-    {{-- Header Utama --}}
-    <header class="bg-green-700 text-white shadow-md sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <span class="text-2xl">🏪</span>
-                <div>
-                    <h1 class="font-bold text-lg leading-tight">SI-UMKM Margacinta</h1>
-                    <p class="text-xs text-green-100">Desa Wisata Margacinta</p>
-                </div>
-            </div>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex">
 
-            {{-- Indikator Koneksi Offline / Online (AK-04) --}}
-            <div x-data="{ online: navigator.onLine, pendingCount: 0 }" 
-                 x-init="
-                    window.addEventListener('online', () => { online = true; syncQueue(); });
-                    window.addEventListener('offline', () => { online = false; });
-                    setInterval(async () => {
-                        if (window.posOfflineDb) {
-                            const q = await window.posOfflineDb.getPendingQueue();
-                            pendingCount = q.length;
-                        }
-                    }, 3000);
-                 " 
-                 class="flex items-center space-x-2">
-                <template x-if="online">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-500 text-white shadow-sm">
-                        <span class="w-2 h-2 mr-1.5 bg-white rounded-full animate-pulse"></span> Online
-                    </span>
-                </template>
-                <template x-if="!online">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white shadow-sm">
-                        <span class="w-2 h-2 mr-1.5 bg-red-200 rounded-full"></span> Offline
-                    </span>
-                </template>
-                <template x-if="pendingCount > 0">
-                    <span class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full font-bold" x-text="pendingCount + ' antrean'"></span>
-                </template>
+    <!-- ==================== SIDEBAR KIRI (LEFT NAVIGATION) ==================== -->
+    <aside class="w-64 bg-slate-900 text-slate-300 flex-shrink-0 flex flex-col min-h-screen sticky top-0 h-screen z-40 border-r border-slate-800">
+        
+        <!-- Brand Header -->
+        <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800/80 gap-3">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-md shadow-brand-500/20">
+                <i class="fa-solid fa-cubes-stacked text-base"></i>
+            </div>
+            <div>
+                <span class="text-white font-bold text-base tracking-tight">GTI <span class="text-brand-500">ERP</span></span>
+                <span class="block text-[10px] text-slate-400 -mt-1 font-medium">Sistem Manufaktur</span>
             </div>
         </div>
 
-        {{-- Navigasi Cepat Mobile --}}
-        <nav class="bg-green-800 px-4 py-1.5 flex justify-around text-xs font-medium">
-            <a href="/pos" class="px-3 py-1 rounded {{ request()->is('pos') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">🛍️ Kasir Visual</a>
-            <a href="/beban" class="px-3 py-1 rounded {{ request()->is('beban*') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">🎙️ Catat Beban</a>
-            @if(auth()->check() && auth()->user()->isPemilik())
-                <a href="/bom-builder" class="px-3 py-1 rounded {{ request()->is('bom*') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">📋 Resep & HPP</a>
-                <a href="/simulator-margin" class="px-3 py-1 rounded {{ request()->is('simulator*') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">🎯 Jaga Harga</a>
-                <a href="/ai-pricing" class="px-3 py-1 rounded {{ request()->is('ai-pricing*') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">✨ AI Harga</a>
-                <a href="/laporan" class="px-3 py-1 rounded {{ request()->is('laporan*') ? 'bg-green-950 text-white' : 'text-green-100 hover:text-white' }}">📊 Laba Rugi</a>
-            @endif
+        <!-- Navigation Menu Links -->
+        <nav class="flex-1 px-4 py-5 space-y-6 overflow-y-auto">
+            
+            <!-- SECTION 1: DASHBOARD -->
+            <div>
+                <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Utama</p>
+                <a href="{{ route('dashboard') }}" 
+                   class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                    <i class="fa-solid fa-gauge w-5 text-center mr-3 text-sm {{ request()->routeIs('dashboard') ? 'text-white' : 'text-slate-400' }}"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+
+            <!-- SECTION 2: MASTER DATA (BERURUTAN SESUAI SPESIFIKASI) -->
+            <div>
+                <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Master Data</p>
+                <div class="space-y-1">
+                    
+                    <!-- 1. Bill of Material (BOM) -->
+                    <a href="{{ route('master.bill-of-material.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('master.bill-of-material.*') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-sitemap w-5 text-center mr-3 text-sm {{ request()->routeIs('master.bill-of-material.*') ? 'text-white' : 'text-emerald-400' }}"></i>
+                        <span class="flex-1">1. Bill of Material (BOM)</span>
+                    </a>
+
+                    <!-- 2. Bahan Baku (BBB) -->
+                    <a href="{{ route('master.bahan-baku.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('master.bahan-baku.*') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-seedling w-5 text-center mr-3 text-sm {{ request()->routeIs('master.bahan-baku.*') ? 'text-white' : 'text-amber-400' }}"></i>
+                        <span class="flex-1">2. Bahan Baku (BBB)</span>
+                    </a>
+
+                    <!-- 3. Produk Jadi -->
+                    <a href="{{ route('master.produk.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('master.produk.*') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-box-open w-5 text-center mr-3 text-sm {{ request()->routeIs('master.produk.*') ? 'text-white' : 'text-blue-400' }}"></i>
+                        <span class="flex-1">3. Produk Jadi</span>
+                    </a>
+
+                    <!-- 4. Biaya Tenaga Kerja Langsung (BTKL) -->
+                    <a href="{{ route('master.btkl.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('master.btkl.*') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-user-gear w-5 text-center mr-3 text-sm {{ request()->routeIs('master.btkl.*') ? 'text-white' : 'text-purple-400' }}"></i>
+                        <span class="flex-1">4. Tenaga Kerja (BTKL)</span>
+                    </a>
+
+                    <!-- 5. Biaya Overhead Pabrik (BOP) -->
+                    <a href="{{ route('master.bop.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('master.bop.*') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-bolt w-5 text-center mr-3 text-sm {{ request()->routeIs('master.bop.*') ? 'text-white' : 'text-rose-400' }}"></i>
+                        <span class="flex-1">5. Overhead Pabrik (BOP)</span>
+                    </a>
+
+                </div>
+            </div>
+
         </nav>
-    </header>
 
-    {{-- Konten Utama --}}
-    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-4 pb-20">
-        @yield('content')
-    </main>
+        <!-- Sidebar User Footer -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs">
+                AD
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-xs font-semibold text-white truncate">Administrator</p>
+                <p class="text-[10px] text-slate-400 truncate">admin@gti-mfg.com</p>
+            </div>
+        </div>
 
-    {{-- Registrasi PWA Service Worker --}}
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW registration failed:', err));
-            });
-        }
-    </script>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+
+        <!-- Top Header / App Bar -->
+        <header class="h-16 bg-white border-b border-slate-200 sticky top-0 z-30 flex items-center justify-between px-6 shadow-sm">
+            <div class="flex items-center gap-3">
+                <h2 class="text-sm font-semibold text-slate-700">@yield('page_title', 'Master Data Manufaktur')</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span> Sistem Aktif
+                </span>
+                <span class="text-xs text-slate-400">|</span>
+                <span class="text-xs text-slate-500"><i class="fa-regular fa-calendar mr-1"></i> {{ date('d M Y') }}</span>
+            </div>
+        </header>
+
+        <!-- Body Content -->
+        <main class="flex-1 p-6 md:p-8">
+
+            <!-- Flash Success Message -->
+            @if(session('success'))
+                <div class="mb-6 flex items-center p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 shadow-sm animate-fade-in">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="text-sm font-medium flex-1">
+                        {{ session('success') }}
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-500 hover:text-emerald-700 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            @endif
+
+            <!-- Flash Error Message -->
+            @if(session('error'))
+                <div class="mb-6 flex items-center p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 shadow-sm animate-fade-in">
+                    <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="text-sm font-medium flex-1">
+                        {{ session('error') }}
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            @endif
+
+            <!-- Validation Errors -->
+            @if($errors->any())
+                <div class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 shadow-sm">
+                    <div class="flex items-center mb-2 font-semibold text-sm text-amber-800">
+                        <i class="fa-solid fa-circle-exclamation mr-2"></i> Periksa kembali form input Anda:
+                    </div>
+                    <ul class="list-disc list-inside text-xs text-amber-700 space-y-1 ml-2">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            @yield('content')
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-4 px-6 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                &copy; {{ date('Y') }} <strong>GTI ERP</strong> - Modul Master Data Manufaktur.
+            </div>
+            <div class="text-slate-400">
+                Arsitektur Standar Laravel MVC & Repository Pattern
+            </div>
+        </footer>
+
+    </div>
+
+    @stack('scripts')
 </body>
 </html>

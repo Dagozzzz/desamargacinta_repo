@@ -4,55 +4,91 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// Implementasi Bab 11 PRD & KF-004: Model Bill of Materials (BOM) Formula Resep Produk
 class Bom extends Model
 {
     use HasFactory;
 
+    /**
+     * Nama tabel di database
+     *
+     * @var string
+     */
     protected $table = 'bom';
-    protected $primaryKey = 'id_bom';
-    public $incrementing = true;
-    protected $keyType = 'int';
 
+    /**
+     * Primary key tabel
+     *
+     * @var string
+     */
+    protected $primaryKey = 'id_bom';
+
+    /**
+     * Format auto incrementing
+     *
+     * @var bool
+     */
+    public $incrementing = true;
+
+    /**
+     * Tabel tidak menggunakan kolom created_at dan updated_at
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
+     * Atribut yang dapat diisi secara massal
+     *
+     * @var array<int, string>
+     */
     protected $fillable = [
-        'id_umkm',
-        'id_produk',
-        'nama_bom',
-        'kuantitas_hasil', // batch size (KF-004, ERR-HPP-01)
+        'id_detail_bom',
+        'nama_item',
+        'kuantitas',
         'satuan',
     ];
 
+    /**
+     * Casting tipe data atribut
+     *
+     * @var array<string, string>
+     */
     protected $casts = [
-        'kuantitas_hasil' => 'decimal:2',
+        'id_detail_bom' => 'integer',
+        'kuantitas' => 'decimal:2',
     ];
 
-    public function umkm(): BelongsTo
-    {
-        return $this->belongsTo(Umkm::class, 'id_umkm', 'id_umkm');
-    }
+    /**
+     * Atribut tambahan
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'total_biaya',
+    ];
 
-    public function produk(): BelongsTo
+    /**
+     * Relasi ke Detail BOM (BOM merujuk ke Detail BOM via id_detail_bom)
+     */
+    public function detailBom()
     {
-        return $this->belongsTo(Produk::class, 'id_produk', 'id_produk');
-    }
-
-    public function detailBom(): HasMany
-    {
-        return $this->hasMany(DetailBom::class, 'id_bom', 'id_bom');
+        return $this->belongsTo(DetailBom::class, 'id_detail_bom', 'id_detail_bom');
     }
 
     /**
-     * Hitung total biaya bahan baku dari detail BOM
+     * Relasi ke Produk (Produk merujuk ke BOM via id_bom)
      */
-    public function hitungTotalBahanBaku(): string
+    public function produk()
     {
-        $total = '0.00';
-        foreach ($this->detailBom as $detail) {
-            $total = bcadd($total, (string) $detail->subtotal_biaya, 2);
-        }
-        return $total;
+        return $this->hasMany(Produk::class, 'id_bom', 'id_bom');
+    }
+
+    /**
+     * Accessor total biaya bahan baku dari Detail BOM
+     */
+    public function getTotalBiayaAttribute(): float
+    {
+        return $this->detailBom ? $this->detailBom->total_biaya_bahan : 0.00;
     }
 }

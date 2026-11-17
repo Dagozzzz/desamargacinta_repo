@@ -7,47 +7,39 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// Implementasi Bab 11 PRD & KF-001: Model Bahan Baku Produksi UMKM
 class BahanBaku extends Model
 {
     use HasFactory;
 
     protected $table = 'bahan_baku';
     protected $primaryKey = 'id_bahan_baku';
-    public $incrementing = true;
-    protected $keyType = 'int';
+    public $timestamps = false;
 
     protected $fillable = [
-        'id_umkm',
-        'kode_bahan',
+        'id_detail_bom',
         'nama_bahan_baku',
         'satuan',
-        'harga_satuan',
-        'stok',
+        'harga_beli',
     ];
 
     protected $casts = [
-        'harga_satuan' => 'decimal:2',
-        'stok' => 'decimal:2',
+        'id_detail_bom' => 'integer',
+        'harga_beli'    => 'decimal:2',
     ];
 
-    public function umkm(): BelongsTo
+    /**
+     * Relasi ke Detail BOM
+     */
+    public function detailBom(): BelongsTo
     {
-        return $this->belongsTo(Umkm::class, 'id_umkm', 'id_umkm');
+        return $this->belongsTo(DetailBom::class, 'id_detail_bom', 'id_detail_bom');
     }
 
-    public function detailBom(): HasMany
+    /**
+     * Relasi ke komponen BOM Details
+     */
+    public function bomDetails(): HasMany
     {
-        return $this->hasMany(DetailBom::class, 'id_bahan_baku', 'id_bahan_baku');
-    }
-
-    public function detailPembelian(): HasMany
-    {
-        return $this->hasMany(DetailPembelian::class, 'id_bahan_baku', 'id_bahan_baku');
-    }
-
-    public function riwayatHarga(): HasMany
-    {
-        return $this->hasMany(RiwayatHargaBahan::class, 'id_bahan_baku', 'id_bahan_baku');
+        return $this->hasMany(BillOfMaterialDetail::class, 'id_bahan_baku', 'id_bahan_baku');
     }
 }
