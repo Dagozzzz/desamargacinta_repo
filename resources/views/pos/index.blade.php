@@ -23,7 +23,7 @@
             <button @click="selectedCategory = 'kriya'" 
                     :class="selectedCategory === 'kriya' ? 'bg-green-700 text-white shadow' : 'bg-white text-gray-700 border'"
                     class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap min-h-[44px]">
-                🎨 Ecoprint & VCO
+                🥥 Minyak VCO
             </button>
         </div>
 
