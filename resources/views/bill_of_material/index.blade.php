@@ -51,7 +51,7 @@
                     <tr>
                         <th class="py-4 px-4 text-center w-28">Kode BOM</th>
                         <th class="py-4 px-4">Nama Formula BOM</th>
-                        <th class="py-4 px-4">Produk Jadi</th>
+                        <!-- <th class="py-4 px-4">Produk Jadi</th> -->
                         <th class="py-4 px-4 text-center">Kuantitas Output</th>
                         <th class="py-4 px-4 text-center">Komponen</th>
                         <!-- <th class="py-4 px-4 text-right">Total Biaya Bahan</th> -->
@@ -78,7 +78,7 @@
                             </td>
 
                             <!-- Produk Jadi -->
-                            <td class="py-3.5 px-4">
+                            <!-- <td class="py-3.5 px-4">
                                 @if($item->produk)
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-blue-50 text-blue-800 border border-blue-200">
                                         <i class="fa-solid fa-box text-[10px] mr-1.5"></i> {{ $item->produk->nama_produk }}
@@ -86,7 +86,7 @@
                                 @else
                                     <span class="text-xs text-slate-400 italic">Umum / Tidak Terikat</span>
                                 @endif
-                            </td>
+                            </td> -->
 
                             <!-- Kuantitas Output -->
                             <td class="py-3.5 px-4 text-center font-medium">

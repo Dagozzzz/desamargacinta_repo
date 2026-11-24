@@ -34,7 +34,7 @@
             <input type="text"
                    name="search"
                    value="{{ $search ?? '' }}"
-                   placeholder="Cari kode BOM, nama BOM, atau bahan baku..."
+                   placeholder="Cari nama biaya bahan baku..."
                    class="flex-1 px-3.5 py-2.5 text-xs border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-500 focus:outline-none">
 
             <button type="submit"
@@ -140,14 +140,14 @@
             {{-- Informasi Spesifikasi BOM --}}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
 
-                <div>
+                <!-- <div>
                     <span class="text-slate-400 block mb-0.5">
                         Produk Jadi Terkait:
                     </span>
                     <span class="font-semibold text-slate-800">
                         {{ $bom->produk->nama_produk ?? 'Umum / Tidak Terikat' }}
                     </span>
-                </div>
+                </div> -->
 
                 <div>
                     <span class="text-slate-400 block mb-0.5">
@@ -161,7 +161,7 @@
 
                 <div>
                     <span class="text-slate-400 block mb-0.5">
-                        Estimasi Biaya per {{ $bom->satuan }}:
+                        Biaya per {{ $bom->satuan }}:
                     </span>
                     <span class="font-semibold font-mono text-slate-800">
                         Rp {{ ($bom->kuantitas ?? 0) > 0
@@ -229,9 +229,9 @@
                                         {{ $detail->nama_bahan_baku }}
 
                                         @if($detail->id_bahan_baku)
-                                            <span class="block text-[10px] text-slate-400 font-normal">
+                                            <!-- <span class="block text-[10px] text-slate-400 font-normal">
                                                 Terkait Master Bahan: #{{ $detail->id_bahan_baku }}
-                                            </span>
+                                            </span> -->
                                         @endif
                                     </td>
 
