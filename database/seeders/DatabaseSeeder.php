@@ -2,21 +2,19 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+// Implementasi Bab 11 & Bab 12 PRD: Seeder Utama SI-UMKM Margacinta
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $this->call([
+            UmkmSeeder::class,
+            UserSeeder::class,
+            CoaSeeder::class,
+            BahanBakuSeeder::class,
+            ProdukDanBomSeeder::class,
+        ]);
     }
 }
