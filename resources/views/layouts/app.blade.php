@@ -116,6 +116,21 @@
                 </div>
             </div>
 
+            <!-- SECTION 3: TRANSAKSI -->
+            <div>
+                <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Transaksi</p>
+                <div class="space-y-1">
+                    
+                    <!-- Biaya Produksi & HPP (Menu Utama) -->
+                    <a href="{{ route('transaksi.biaya-produksi.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('transaksi.biaya-produksi.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-calculator w-5 text-center mr-3 text-sm {{ request()->routeIs('transaksi.biaya-produksi.*') ? 'text-white' : 'text-emerald-400' }}"></i>
+                        <span class="flex-1">Biaya Produksi & HPP</span>
+                    </a>
+
+                </div>
+            </div>
+
         </nav>
 
         <!-- Sidebar User Footer -->
