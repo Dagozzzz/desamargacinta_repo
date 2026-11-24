@@ -23,7 +23,7 @@ class BiayaProduksiController extends Controller
     }
 
     /**
-     * Tampilan utama Kalkulator HPP dan Harga Jual (Persis referensi foto UI)
+     * Tampilan utama Kalkulator HPP dan Harga Jual 
      */
     public function index(Request $request)
     {
