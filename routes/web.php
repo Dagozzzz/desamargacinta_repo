@@ -43,9 +43,3 @@ Route::prefix('master')->name('master.')->group(function () {
 // Legacy BOM fallback compatibility
 Route::resource('bom', BomController::class);
 Route::resource('detail-bom', DetailBomController::class);
-
-// FITUR BARU: Kasir Virtual (Image-based POS)
-Route::get('/kasir-virtual', function () {
-    return view('pos.index');
-})->name('kasir.virtual');
-

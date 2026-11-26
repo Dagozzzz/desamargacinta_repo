@@ -130,6 +130,50 @@
                 </div>
             </div>
 
+            <!-- SECTION 3: TRANSAKSI (SESUAI FOTO REFERENSI) -->
+            <div>
+                <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Transaksi</p>
+                <div class="space-y-1">
+                    
+                    <!-- Biaya Produksi & HPP (Menu Utama Hijau Aktif) -->
+                    <a href="{{ route('transaksi.biaya-produksi.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('transaksi.biaya-produksi.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-calculator w-5 text-center mr-3 text-sm {{ request()->routeIs('transaksi.biaya-produksi.*') ? 'text-white' : 'text-emerald-400' }}"></i>
+                        <span class="flex-1">Biaya Produksi & HPP</span>
+                    </a>
+
+                    <!-- Pembelian Bahan Baku -->
+                    <a href="#pembelian" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
+                        <i class="fa-solid fa-cart-shopping w-5 text-center mr-3 text-sm text-slate-500"></i>
+                        <span class="flex-1">Pembelian Bahan Baku</span>
+                    </a>
+
+                    <!-- Penjualan (Kasir) -->
+                    <a href="/pos" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
+                        <i class="fa-solid fa-cash-register w-5 text-center mr-3 text-sm text-emerald-400"></i>
+                        <span class="flex-1">Penjualan (Kasir)</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- SECTION 4: AKUNTANSI -->
+            <div>
+                <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Akuntansi</p>
+                <div class="space-y-1">
+                    <a href="#jurnal" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
+                        <i class="fa-solid fa-book-journal-whills w-5 text-center mr-3 text-sm text-slate-500"></i>
+                        <span class="flex-1">Jurnal & Buku Besar</span>
+                    </a>
+                    <a href="/laporan" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
+                        <i class="fa-solid fa-chart-pie w-5 text-center mr-3 text-sm text-slate-500"></i>
+                        <span class="flex-1">Laporan Keuangan</span>
+                    </a>
+                </div>
+            </div>
+
         </nav>
 
         <!-- Sidebar User Footer -->
