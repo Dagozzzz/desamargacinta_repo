@@ -43,15 +43,3 @@ Route::prefix('master')->name('master.')->group(function () {
 // Legacy BOM fallback compatibility
 Route::resource('bom', BomController::class);
 Route::resource('detail-bom', DetailBomController::class);
-
-// KELOMPOK TRANSAKSI MANUFAKTUR (Sesuai Referensi UI Foto)
-Route::prefix('transaksi')->name('transaksi.')->group(function () {
-    // Biaya Produksi & HPP Otomatis dengan AI Allocator
-    Route::get('/biaya-produksi', [\App\Http\Controllers\BiayaProduksiController::class, 'index'])->name('biaya-produksi.index');
-    Route::post('/biaya-produksi/allocate-ai', [\App\Http\Controllers\BiayaProduksiController::class, 'allocateWithAi'])->name('biaya-produksi.allocate-ai');
-    Route::post('/biaya-produksi/simpan-harga', [\App\Http\Controllers\BiayaProduksiController::class, 'simpanHargaSaran'])->name('biaya-produksi.simpan-harga');
-});
-
-// Alias langsung untuk kemudahan akses
-Route::get('/biaya-produksi', fn() => redirect()->route('transaksi.biaya-produksi.index'));
-Route::get('/kalkulator-hpp', fn() => redirect()->route('transaksi.biaya-produksi.index'));
