@@ -128,10 +128,26 @@
             <template x-if="paymentMethod === 'TUNAI' && totalCartAmount() > 0">
                 <div class="space-y-2">
                     <div class="grid grid-cols-4 gap-1.5">
-                        <button @click="cashReceived = totalCartAmount()" class="py-2 bg-white border rounded-lg text-[11px] font-bold text-gray-700 active:bg-gray-200">Uang Pas</button>
-                        <button @click="cashReceived = 20000" class="py-2 bg-white border rounded-lg text-[11px] font-bold text-gray-700 active:bg-gray-200">20.000</button>
-                        <button @click="cashReceived = 50000" class="py-2 bg-white border rounded-lg text-[11px] font-bold text-gray-700 active:bg-gray-200">50.000</button>
-                        <button @click="cashReceived = 100000" class="py-2 bg-white border rounded-lg text-[11px] font-bold text-gray-700 active:bg-gray-200">100.000</button>
+                        <button @click="cashReceived = totalCartAmount()" 
+                                :class="cashReceived === totalCartAmount() ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
+                                class="py-2 rounded-lg text-[11px] transition">
+                            Uang Pas
+                        </button>
+                        <button @click="cashReceived = 20000" 
+                                :class="cashReceived === 20000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
+                                class="py-2 rounded-lg text-[11px] transition">
+                            20.000
+                        </button>
+                        <button @click="cashReceived = 50000" 
+                                :class="cashReceived === 50000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
+                                class="py-2 rounded-lg text-[11px] transition">
+                            50.000
+                        </button>
+                        <button @click="cashReceived = 100000" 
+                                :class="cashReceived === 100000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
+                                class="py-2 rounded-lg text-[11px] transition">
+                            100.000
+                        </button>
                     </div>
                     {{-- Input Tunai Diterima --}}
                     <div class="flex items-center justify-between text-xs font-semibold">
@@ -200,7 +216,7 @@
 <script>
 function cashierPos() {
     return {
-        products: @json(\App\Models\Produk::where('status_aktif', true)->get()),
+        products: @json($products ?? []),
         selectedCategory: 'semua',
         cart: [],
         paymentMethod: 'TUNAI',

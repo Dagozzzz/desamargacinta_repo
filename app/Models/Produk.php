@@ -21,7 +21,9 @@ class Produk extends Model
 
     protected $fillable = [
         'id_umkm',
+        'id_bom',
         'nama_produk',
+        'jumlah_produk',
         'kategori', // 'pangan' atau 'kriya' (A-05, AB-02)
         'harga_jual',
         'stok',
@@ -44,6 +46,14 @@ class Produk extends Model
     public function bom(): HasOne
     {
         return $this->hasOne(Bom::class, 'id_produk', 'id_produk');
+    }
+
+    /**
+     * Relasi ke Bill of Material (tabel bills_of_material)
+     */
+    public function billsOfMaterial(): HasMany
+    {
+        return $this->hasMany(BillOfMaterial::class, 'id_produk', 'id_produk');
     }
 
     public function biayaProduksi(): HasMany
