@@ -54,6 +54,18 @@ Route::prefix('transaksi')->name('transaksi.')->group(function () {
     // Riwayat Transaksi Penjualan (dari Kasir Virtual)
     Route::get('/penjualan', [\App\Http\Controllers\PenjualanController::class, 'index'])->name('penjualan.index');
     Route::get('/penjualan/{id}', [\App\Http\Controllers\PenjualanController::class, 'show'])->name('penjualan.show');
+
+    // Pembelian Bahan Baku (Pasar / Tanpa Supplier)
+    Route::get('/pembelian', [\App\Http\Controllers\PembelianController::class, 'index'])->name('pembelian.index');
+    Route::post('/pembelian', [\App\Http\Controllers\PembelianController::class, 'store'])->name('pembelian.store');
+});
+
+// KELOMPOK AKUNTANSI
+Route::prefix('akuntansi')->name('akuntansi.')->group(function () {
+    Route::get('/jurnal', [\App\Http\Controllers\JurnalController::class, 'index'])->name('jurnal.index');
+    Route::get('/buku-besar', [\App\Http\Controllers\JurnalController::class, 'bukuBesar'])->name('buku-besar.index');
+    Route::get('/coa', [\App\Http\Controllers\CoaController::class, 'index'])->name('coa.index');
+    Route::post('/coa', [\App\Http\Controllers\CoaController::class, 'store'])->name('coa.store');
 });
 
 // Alias langsung untuk kemudahan akses

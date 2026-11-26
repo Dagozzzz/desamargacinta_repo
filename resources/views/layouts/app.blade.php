@@ -143,9 +143,9 @@
                     </a>
 
                     <!-- Pembelian Bahan Baku -->
-                    <a href="#pembelian" 
-                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
-                        <i class="fa-solid fa-cart-shopping w-5 text-center mr-3 text-sm text-slate-500"></i>
+                    <a href="{{ route('transaksi.pembelian.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium {{ request()->routeIs('transaksi.pembelian.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }} transition-colors">
+                        <i class="fa-solid fa-cart-shopping w-5 text-center mr-3 text-sm {{ request()->routeIs('transaksi.pembelian.*') ? 'text-white' : 'text-blue-400' }}"></i>
                         <span class="flex-1">Pembelian Bahan Baku</span>
                     </a>
 
@@ -170,8 +170,8 @@
             <div>
                 <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Akuntansi</p>
                 <div class="space-y-1">
-                    <a href="#jurnal" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
-                        <i class="fa-solid fa-book-journal-whills w-5 text-center mr-3 text-sm text-slate-500"></i>
+                    <a href="{{ route('akuntansi.jurnal.index') }}" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium {{ request()->routeIs('akuntansi.jurnal.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }} transition-colors">
+                        <i class="fa-solid fa-book-journal-whills w-5 text-center mr-3 text-sm {{ request()->routeIs('akuntansi.jurnal.*') ? 'text-white' : 'text-purple-400' }}"></i>
                         <span class="flex-1">Jurnal & Buku Besar</span>
                     </a>
                     <a href="/laporan" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
