@@ -2,7 +2,7 @@
 
 namespace App\Repositories\Eloquent;
 
-use App\Models\BiayaTenagaKerja;
+use App\Models\BiayaTenagaKerja; 
 use App\Repositories\Contracts\BiayaTenagaKerjaRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
