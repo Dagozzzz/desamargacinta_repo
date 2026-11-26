@@ -31,7 +31,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Alpine.js -->
+    <!-- Alpine.js untuk komponen interaktif dan Kasir Visual -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
     <script src="/js/pos-offline/db.js"></script>
 
@@ -70,21 +70,11 @@
             <!-- SECTION 1: DASHBOARD -->
             <div>
                 <p class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">Utama</p>
-                <div class="space-y-1">
-                    <a href="{{ route('dashboard') }}" 
-                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                        <i class="fa-solid fa-gauge w-5 text-center mr-3 text-sm {{ request()->routeIs('dashboard') ? 'text-white' : 'text-slate-400' }}"></i>
-                        <span>Dashboard</span>
-                    </a>
-
-                    <!-- Fitur Baru: Kasir Virtual -->
-                    <a href="{{ route('kasir.virtual') }}" 
-                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('kasir.virtual') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                        <i class="fa-solid fa-cash-register w-5 text-center mr-3 text-sm {{ request()->routeIs('kasir.virtual') ? 'text-white' : 'text-emerald-400' }}"></i>
-                        <span class="flex-1 font-semibold text-emerald-300">Kasir Virtual</span>
-                        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">POS</span>
-                    </a>
-                </div>
+                <a href="{{ route('dashboard') }}" 
+                   class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('dashboard') ? 'bg-brand-600 text-white shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                    <i class="fa-solid fa-gauge w-5 text-center mr-3 text-sm {{ request()->routeIs('dashboard') ? 'text-white' : 'text-slate-400' }}"></i>
+                    <span>Dashboard</span>
+                </a>
             </div>
 
             <!-- SECTION 2: MASTER DATA (BERURUTAN SESUAI SPESIFIKASI) -->

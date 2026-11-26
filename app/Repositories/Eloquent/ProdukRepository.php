@@ -51,9 +51,15 @@ class ProdukRepository implements ProdukRepositoryInterface
             }
 
             return $this->model->create([
+                'id_umkm'       => 1,
                 'id_bom'        => $idBom,
                 'nama_produk'   => $data['nama_produk'],
                 'jumlah_produk' => (int) ($data['jumlah_produk'] ?? 0),
+                'kategori'      => $data['kategori'] ?? 'pangan',
+                'harga_jual'    => $data['harga_jual'] ?? 0.00,
+                'stok'          => (float) ($data['jumlah_produk'] ?? $data['stok'] ?? 0.00),
+                'satuan'        => $data['satuan'] ?? 'buah',
+                'status_aktif'  => true,
             ]);
         });
     }
