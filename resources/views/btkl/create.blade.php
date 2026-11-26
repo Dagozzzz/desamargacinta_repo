@@ -42,10 +42,10 @@
                 </button>
 
                 <div class="flex-1 text-center sm:text-left">
-                    <h3 class="font-bold text-lg text-white" id="voice_title_btk">Diktekan Tarif Tenaga Kerja</h3>
+                    <h3 class="font-bold text-lg text-white" id="voice_title_btk">Ditekan Tarif Tenaga Kerja</h3>
                     <p class="text-xs text-purple-100 mt-0.5" id="voice_desc_btk">
                         Klik mikrofon, lalu ucapkan contoh: <br class="hidden sm:inline"/>
-                        <span class="font-mono font-semibold bg-purple-950/40 px-2 py-0.5 rounded text-purple-200">"Tukang kayu tarif 35000 per jam"</span> atau <span class="font-mono font-semibold bg-purple-950/40 px-2 py-0.5 rounded text-purple-200">"Operator mesin 28000"</span>
+                        <span class="font-mono font-semibold bg-purple-950/40 px-2 py-0.5 rounded text-purple-200">"Bagian dapur tarif 35000 per jam"</span> atau <span class="font-mono font-semibold bg-purple-950/40 px-2 py-0.5 rounded text-purple-200">"Tukang angkut 25000"</span>
                     </p>
                 </div>
 
@@ -66,7 +66,7 @@
     </div>
 
     <!-- ==================== SHORTCUT ICON PRESETS ==================== -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2">
+    <!-- <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2">
         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
             <i class="fa-solid fa-bolt text-purple-500 mr-1"></i> Shortcut Preset Posisi Pekerja (Icon Click):
         </span>
@@ -88,7 +88,7 @@
                 <div><div class="font-bold text-slate-800">Operator Jahit</div><div class="text-[10px] text-slate-400">Rp 28.000 / Jam</div></div>
             </button>
         </div>
-    </div>
+    </div> -->
 
     <!-- ==================== FORM INPUT ==================== -->
     <form action="{{ route('master.btkl.store') }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
@@ -104,7 +104,7 @@
                        id="pekerja" 
                        value="{{ old('pekerja') }}" 
                        required 
-                       placeholder="Contoh: Tukang Kayu, Operator Perakitan, Finishing" 
+                       placeholder="Contoh: Pengolah Jus, Pengolah Kerupuk dan kripik" 
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
             </div>
 

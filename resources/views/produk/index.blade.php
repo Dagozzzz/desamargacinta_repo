@@ -26,7 +26,7 @@
                 <input type="text" 
                        name="search" 
                        value="{{ $search }}" 
-                       placeholder="Cari berdasarkan nama produk jadi..." 
+                       placeholder="Cari produk jadi..." 
                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
             </div>
             <button type="submit" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-xl transition">
@@ -43,7 +43,7 @@
                     <tr>
                         <th class="py-4 px-4 text-center w-24">ID Produk</th>
                         <th class="py-4 px-4">Nama Produk Jadi</th>
-                        <th class="py-4 px-4">Formula BOM Terkait</th>
+                        <!-- <th class="py-4 px-4">Formula BOM Terkait</th> -->
                         <th class="py-4 px-4 text-center">Jumlah Stok Fisik</th>
                         <th class="py-4 px-4 text-center w-36">Aksi</th>
                     </tr>
@@ -58,7 +58,7 @@
                                 <i class="fa-solid fa-box text-blue-500 mr-2"></i>
                                 {{ $item->nama_produk }}
                             </td>
-                            <td class="py-3.5 px-4">
+                            <!-- <td class="py-3.5 px-4">
                                 @if($item->bom)
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                                         <i class="fa-solid fa-sitemap mr-1.5 text-[10px]"></i> {{ $item->bom->nama_item }}
@@ -66,7 +66,7 @@
                                 @else
                                     <span class="text-xs text-slate-400 italic">BOM belum ditentukan</span>
                                 @endif
-                            </td>
+                            </td> -->
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
                                 {{ number_format($item->jumlah_produk) }} Unit
                             </td>
@@ -75,9 +75,9 @@
                                     <a href="{{ route('master.produk.show', $item->id_produk) }}" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center transition">
                                         <i class="fa-regular fa-eye text-xs"></i>
                                     </a>
-                                    <a href="{{ route('master.produk.edit', $item->id_produk) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
+                                    <!-- <a href="{{ route('master.produk.edit', $item->id_produk) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
                                         <i class="fa-solid fa-pencil text-xs"></i>
-                                    </a>
+                                    </a> -->
                                     <form action="{{ route('master.produk.destroy', $item->id_produk) }}" method="POST" onsubmit="return confirm('Hapus produk ini?');" class="inline-block">
                                         @csrf
                                         @method('DELETE')

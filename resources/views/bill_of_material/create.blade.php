@@ -56,7 +56,7 @@
                            name="nama_bom" 
                            id="nama_bom" 
                            value="{{ old('nama_bom') }}" 
-                           placeholder="Contoh: Meja Kayu Mahoni Eksekutif, Kursi Kantor Ergonomis" 
+                           placeholder="Contoh: Coconut Oil, Jus Honje" 
                            required 
                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                 </div>
@@ -96,19 +96,17 @@
                     <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                         Satuan Output <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" 
-                           name="satuan" 
-                           id="satuan" 
-                           list="daftar_satuan"
-                           value="{{ old('satuan', 'Unit') }}" 
-                           required 
-                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
-                    <datalist id="daftar_satuan">
-                        <option value="Unit">
-                        <option value="Pcs">
-                        <option value="Set">
-                        <option value="Box">
-                    </datalist>
+                    <select
+                    name="satuan"
+                    id="satuan"
+                    required
+                    class="w-full p-2.5 border rounded-lg border-slate-300 focus:ring-blue-500 focus:border-blue-500"
+                >
+                    <option value="">-- Pilih Satuan --</option>
+                    <option value="Pcs" {{ old('satuan') == 'Pcs' ? 'selected' : '' }}>Pcs</option>
+                    <option value="Kg" {{ old('satuan') == 'Kg' ? 'selected' : '' }}>Kg</option>
+                    <option value="Box" {{ old('satuan') == 'Box' ? 'selected' : '' }}>Box</option>
+                </select>
                 </div>
 
                 <!-- Keterangan -->
@@ -164,7 +162,7 @@
                             <td class="py-3 px-3">
                                 <div class="space-y-1.5">
                                     @if($daftarBahanBaku->count() > 0)
-                                        <select onchange="pilihMasterBahan(this, 0)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 mb-1">
+                                        <!-- <select onchange="pilihMasterBahan(this, 0)" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 mb-1">
                                             <option value="">-- Pilih dari Master Bahan Baku --</option>
                                             @foreach($daftarBahanBaku as $bb)
                                                 <option value="{{ $bb->id_bahan_baku }}" 
@@ -174,7 +172,7 @@
                                                     {{ $bb->nama_bahan_baku }} ({{ $bb->satuan }}) - Rp {{ number_format($bb->harga_beli, 0, ',', '.') }}
                                                 </option>
                                             @endforeach
-                                        </select>
+                                        </select> -->
                                     @endif
                                     <input type="hidden" name="components[0][id_bahan_baku]" id="id_bahan_0" value="">
                                     <input type="text" 
@@ -197,7 +195,7 @@
                                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-500">
                             </td>
                             <td class="py-3 px-3 text-center">
-                                <input type="text" 
+                                <select type="text" 
                                        name="components[0][satuan]" 
                                        id="satuan_0" 
                                        value="Pcs" 
@@ -284,9 +282,6 @@
             <td class="py-3 px-3 text-center font-medium text-slate-400 row-number"></td>
             <td class="py-3 px-3">
                 <div class="space-y-1.5">
-                    <select onchange="pilihMasterBahan(this, ${idx})" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 mb-1">
-                        ${masterBahanOptions}
-                    </select>
                     <input type="hidden" name="components[${idx}][id_bahan_baku]" id="id_bahan_${idx}" value="">
                     <input type="text" 
                            name="components[${idx}][nama_bahan_baku]" 
