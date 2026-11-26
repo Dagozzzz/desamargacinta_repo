@@ -143,9 +143,9 @@
                     </a>
 
                     <!-- Pembelian Bahan Baku -->
-                    <a href="#pembelian" 
-                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
-                        <i class="fa-solid fa-cart-shopping w-5 text-center mr-3 text-sm text-slate-500"></i>
+                    <a href="{{ route('transaksi.pembelian.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {{ request()->routeIs('transaksi.pembelian.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                        <i class="fa-solid fa-cart-shopping w-5 text-center mr-3 text-sm {{ request()->routeIs('transaksi.pembelian.*') ? 'text-white' : 'text-amber-400' }}"></i>
                         <span class="flex-1">Pembelian Bahan Baku</span>
                     </a>
 

@@ -5,35 +5,30 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// Implementasi Bab 11 PRD: Model Pembelian Bahan Baku
 class Pembelian extends Model
 {
     use HasFactory;
 
     protected $table = 'pembelian';
     protected $primaryKey = 'id_pembelian';
-    public $incrementing = true;
-    protected $keyType = 'int';
+    public $timestamps = false;
 
     protected $fillable = [
-        'id_umkm',
         'id_supplier',
-        'nomor_pembelian',
-        'tanggal',
-        'total_biaya',
-        'keterangan',
+        'id_bahan_baku',
+        'tanggal_pembelian',
+        'harga',
     ];
 
     protected $casts = [
-        'tanggal' => 'date',
-        'total_biaya' => 'decimal:2',
+        'tanggal_pembelian' => 'date',
+        'harga'             => 'decimal:2',
     ];
 
-    public function umkm(): BelongsTo
+    public function bahanBaku(): BelongsTo
     {
-        return $this->belongsTo(Umkm::class, 'id_umkm', 'id_umkm');
+        return $this->belongsTo(BahanBaku::class, 'id_bahan_baku', 'id_bahan_baku');
     }
 
     public function supplier(): BelongsTo
@@ -41,8 +36,11 @@ class Pembelian extends Model
         return $this->belongsTo(Supplier::class, 'id_supplier', 'id_supplier');
     }
 
-    public function detailPembelian(): HasMany
+    /**
+     * Accessor untuk nomor pembelian format PBL-XXXX
+     */
+    public function getNomorPembelianAttribute(): string
     {
-        return $this->hasMany(DetailPembelian::class, 'id_pembelian', 'id_pembelian');
+        return 'PBL-' . str_pad($this->id_pembelian, 4, '0', STR_PAD_LEFT);
     }
 }
