@@ -118,10 +118,10 @@
                     </div>
                     <input type="number" 
                            step="0.01" 
-                           min="0" 
+                           min="1" 
                            name="total_biaya" 
                            id="total_biaya" 
-                           value="{{ old('total_biaya', '0') }}" 
+                           value="{{ old('total_biaya', '') }}" 
                            required 
                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
                 </div>

@@ -15,9 +15,9 @@ class StoreBillOfMaterialRequest extends FormRequest
     {
         return [
             'kode_bom'                    => 'nullable|string|max:50|unique:bills_of_material,kode_bom',
-            'nama_bom'                    => 'required|string|max:150',
+            'nama_bom'                    => 'required|string|max:20',
             'id_produk'                   => 'nullable|exists:produk,id_produk',
-            'kuantitas'                   => 'required|numeric|min:0.01',
+            'kuantitas'                   => 'required|integer|min:1',
             'satuan'                      => 'required|string|max:30',
             'status'                      => 'nullable|string|in:aktif,draft,nonaktif',
             'keterangan'                  => 'nullable|string',
@@ -26,7 +26,7 @@ class StoreBillOfMaterialRequest extends FormRequest
             'components'                  => 'required|array|min:1',
             'components.*.nama_bahan_baku' => 'required|string|max:150',
             'components.*.id_bahan_baku'  => 'nullable|exists:bahan_baku,id_bahan_baku',
-            'components.*.jumlah_kebutuhan'=> 'required|numeric|min:0.01',
+            'components.*.jumlah_kebutuhan'=> 'required|integer|min:1',
             'components.*.satuan'         => 'required|string|max:30',
             'components.*.harga_satuan'   => 'required|numeric|min:0',
             'components.*.keterangan'     => 'nullable|string|max:255',
