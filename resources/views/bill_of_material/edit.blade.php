@@ -82,8 +82,8 @@
                         Kuantitas Standar Output <span class="text-rose-500">*</span>
                     </label>
                     <input type="number" 
-                           step="0.01" 
-                           min="0.01" 
+                           step="1" 
+                           min="1" 
                            name="kuantitas" 
                            id="kuantitas" 
                            value="{{ old('kuantitas', $bom->kuantitas) }}" 
@@ -186,8 +186,8 @@
                                 </td>
                                 <td class="py-3 px-3 text-center">
                                     <input type="number" 
-                                           step="0.01" 
-                                           min="0.01" 
+                                           step="1" 
+                                           min="1" 
                                            name="components[{{ $idx }}][jumlah_kebutuhan]" 
                                            id="qty_{{ $idx }}" 
                                            value="{{ $detail->jumlah_kebutuhan }}" 

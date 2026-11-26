@@ -58,7 +58,7 @@
                     Jumlah Stok Fisik Awal <span class="text-rose-500">*</span>
                 </label>
                 <input type="number" 
-                       min="0" 
+                       min="" 
                        name="jumlah_produk" 
                        id="jumlah_produk" 
                        value="{{ old('jumlah_produk', '0') }}" 

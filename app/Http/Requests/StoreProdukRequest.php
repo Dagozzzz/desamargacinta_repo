@@ -14,7 +14,7 @@ class StoreProdukRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nama_produk'   => 'required|string|max:100',
+            'nama_produk'   => 'required|string|max:20',
             'id_bom'        => 'nullable|integer',
             'jumlah_produk' => 'required|integer|min:0',
         ];
