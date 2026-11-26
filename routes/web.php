@@ -50,6 +50,10 @@ Route::prefix('transaksi')->name('transaksi.')->group(function () {
     Route::get('/biaya-produksi', [\App\Http\Controllers\BiayaProduksiController::class, 'index'])->name('biaya-produksi.index');
     Route::post('/biaya-produksi/allocate-ai', [\App\Http\Controllers\BiayaProduksiController::class, 'allocateWithAi'])->name('biaya-produksi.allocate-ai');
     Route::post('/biaya-produksi/simpan-harga', [\App\Http\Controllers\BiayaProduksiController::class, 'simpanHargaSaran'])->name('biaya-produksi.simpan-harga');
+
+    // Riwayat Transaksi Penjualan (dari Kasir Virtual)
+    Route::get('/penjualan', [\App\Http\Controllers\PenjualanController::class, 'index'])->name('penjualan.index');
+    Route::get('/penjualan/{id}', [\App\Http\Controllers\PenjualanController::class, 'show'])->name('penjualan.show');
 });
 
 // Alias langsung untuk kemudahan akses
@@ -74,5 +78,6 @@ Route::get('/pos', function () {
 
     return view('pos.index', compact('products'));
 })->name('pos.index');
+Route::post('/pos/checkout', [\App\Http\Controllers\PenjualanController::class, 'checkout'])->name('pos.checkout');
 Route::get('/kasir-virtual', fn() => redirect()->route('pos.index'))->name('kasir.virtual');
 

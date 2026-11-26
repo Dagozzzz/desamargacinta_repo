@@ -127,27 +127,19 @@
             {{-- Tombol Pintas Tunai (KF-011: Uang Pas, 20rb, 50rb, 100rb) --}}
             <template x-if="paymentMethod === 'TUNAI' && totalCartAmount() > 0">
                 <div class="space-y-2">
-                    <div class="grid grid-cols-4 gap-1.5">
+                    <div class="flex items-center gap-2">
                         <button @click="cashReceived = totalCartAmount()" 
                                 :class="cashReceived === totalCartAmount() ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
-                                class="py-2 rounded-lg text-[11px] transition">
+                                class="px-4 py-2 rounded-lg text-xs whitespace-nowrap transition min-h-[40px]">
                             Uang Pas
                         </button>
-                        <button @click="cashReceived = 20000" 
-                                :class="cashReceived === 20000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
-                                class="py-2 rounded-lg text-[11px] transition">
-                            20.000
-                        </button>
-                        <button @click="cashReceived = 50000" 
-                                :class="cashReceived === 50000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
-                                class="py-2 rounded-lg text-[11px] transition">
-                            50.000
-                        </button>
-                        <button @click="cashReceived = 100000" 
-                                :class="cashReceived === 100000 ? 'bg-green-700 text-white border-green-700 shadow-sm font-black' : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 font-bold'"
-                                class="py-2 rounded-lg text-[11px] transition">
-                            100.000
-                        </button>
+                        <div class="relative flex-1">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">Rp</span>
+                            <input type="number" 
+                                   x-model.number="cashReceived" 
+                                   placeholder="Input uang tunai..."
+                                   class="w-full pl-9 pr-3 py-2 bg-white border border-gray-200 rounded-lg text-right font-bold text-sm focus:outline-none focus:ring-2 focus:ring-green-600 min-h-[40px]">
+                        </div>
                     </div>
                     {{-- Input Tunai Diterima --}}
                     <div class="flex items-center justify-between text-xs font-semibold">
@@ -199,13 +191,7 @@
                     </div>
                 </div>
 
-                {{-- Tombol Bagikan Struk WhatsApp (KF-013, ERR-WA-01) --}}
-                <a :href="generateWhatsAppReceipt(lastTransaction)" target="_blank"
-                   class="block w-full py-3 bg-emerald-600 text-white font-bold rounded-xl text-sm shadow active:bg-emerald-700">
-                    📲 Kirim Struk via WhatsApp
-                </a>
-
-                <button @click="lastTransaction = null" class="w-full py-2.5 bg-gray-100 text-gray-700 font-bold rounded-xl text-xs">
+                <button @click="lastTransaction = null" class="w-full py-3 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl text-sm shadow transition">
                     Transaksi Baru
                 </button>
             </div>
@@ -313,7 +299,7 @@ function cashierPos() {
             // Jika Online: Kirim langsung ke server (AK-01)
             if (navigator.onLine) {
                 try {
-                    const res = await fetch('/api/pos/checkout', {
+                    const res = await fetch('{{ route("pos.checkout") }}', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

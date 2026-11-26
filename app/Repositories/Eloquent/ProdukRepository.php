@@ -26,7 +26,7 @@ class ProdukRepository implements ProdukRepositoryInterface
             $query->where('nama_produk', 'like', "%{$search}%");
         }
 
-        return $query->orderBy('id_produk', 'desc')->paginate($perPage)->withQueryString();
+        return $query->orderBy('id_produk', 'asc')->paginate($perPage)->withQueryString();
     }
 
     public function getAll(): Collection
