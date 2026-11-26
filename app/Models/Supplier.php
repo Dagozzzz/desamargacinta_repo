@@ -16,7 +16,6 @@ class Supplier extends Model
     protected $primaryKey = 'id_supplier';
     public $incrementing = true;
     protected $keyType = 'int';
-    public $timestamps = false;
 
     protected $fillable = [
         'id_umkm',
