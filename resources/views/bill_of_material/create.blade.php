@@ -198,15 +198,15 @@
                                 <select
                                        name="components[0][satuan]" 
                                        id="satuan_0" 
-                                       value="Pcs" 
                                        required 
                                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
-
                                         <option value="">-- Pilih Satuan --</option>
-                                        <option value="Gr" {{ old('satuan') == 'Gr' ? 'selected' : '' }}>Gr</option>
-                                        <option value="Kg" {{ old('satuan') == 'Kg' ? 'selected' : '' }}>Kg</option>
-                                        <option value="Pack" {{ old('satuan') == 'Pack' ? 'selected' : '' }}>Pack</option>
-                                        <option value="L" {{ old('satuan') == 'L' ? 'selected' : '' }}>L</option>
+                                        <option value="Gr" {{ old('components.0.satuan') == 'Gr' ? 'selected' : '' }}>Gr</option>
+                                        <option value="Kg" {{ old('components.0.satuan') == 'Kg' ? 'selected' : '' }}>Kg</option>
+                                        <option value="Pack" {{ old('components.0.satuan') == 'Pack' ? 'selected' : '' }}>Pack</option>
+                                        <option value="L" {{ old('components.0.satuan') == 'L' ? 'selected' : '' }}>L</option>
+                                        <option value="Pcs" {{ old('components.0.satuan') == 'Pcs' ? 'selected' : '' }}>Pcs</option>
+                                </select>
                             </td>
                             <td class="py-3 px-3 text-right">
                                 <input type="number" 
@@ -310,7 +310,7 @@
             </td>
                 <td class="py-3 px-3 text-center">
                     <select
-                        name="components[0][satuan]" 
+                        name="components[${idx}][satuan]" 
                         id="satuan_0" 
                         value="Pcs" 
                         required 

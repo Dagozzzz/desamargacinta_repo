@@ -161,20 +161,6 @@
                                 </td>
                                 <td class="py-3 px-3">
                                     <div class="space-y-1.5">
-                                        @if($daftarBahanBaku->count() > 0)
-                                            <select onchange="pilihMasterBahan(this, {{ $idx }})" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 mb-1">
-                                                <option value="">-- Pilih dari Master Bahan Baku --</option>
-                                                @foreach($daftarBahanBaku as $bb)
-                                                    <option value="{{ $bb->id_bahan_baku }}" 
-                                                            data-nama="{{ $bb->nama_bahan_baku }}" 
-                                                            data-satuan="{{ $bb->satuan }}" 
-                                                            data-harga="{{ $bb->harga_beli }}"
-                                                            {{ $detail->id_bahan_baku == $bb->id_bahan_baku ? 'selected' : '' }}>
-                                                        {{ $bb->nama_bahan_baku }} ({{ $bb->satuan }}) - Rp {{ number_format($bb->harga_beli, 0, ',', '.') }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        @endif
                                         <input type="hidden" name="components[{{ $idx }}][id_bahan_baku]" id="id_bahan_{{ $idx }}" value="{{ $detail->id_bahan_baku }}">
                                         <input type="text" 
                                                name="components[{{ $idx }}][nama_bahan_baku]" 
@@ -190,18 +176,23 @@
                                            min="1" 
                                            name="components[{{ $idx }}][jumlah_kebutuhan]" 
                                            id="qty_{{ $idx }}" 
-                                           value="{{ $detail->jumlah_kebutuhan }}" 
+                                           value="{{ (int) $detail->jumlah_kebutuhan }}" 
                                            oninput="hitungBaris({{ $idx }})" 
                                            required 
                                            class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-500">
                                 </td>
                                 <td class="py-3 px-3 text-center">
-                                    <input type="text" 
-                                           name="components[{{ $idx }}][satuan]" 
-                                           id="satuan_{{ $idx }}" 
-                                           value="{{ $detail->satuan }}" 
-                                           required 
-                                           class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                    <select name="components[{{ $idx }}][satuan]" 
+                                            id="satuan_{{ $idx }}" 
+                                            required 
+                                            class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                        <option value="">-- Pilih Satuan --</option>
+                                        <option value="Gr" {{ $detail->satuan == 'Gr' ? 'selected' : '' }}>Gr</option>
+                                        <option value="Kg" {{ $detail->satuan == 'Kg' ? 'selected' : '' }}>Kg</option>
+                                        <option value="Pack" {{ $detail->satuan == 'Pack' ? 'selected' : '' }}>Pack</option>
+                                        <option value="L" {{ $detail->satuan == 'L' ? 'selected' : '' }}>L</option>
+                                        <option value="Pcs" {{ $detail->satuan == 'Pcs' ? 'selected' : '' }}>Pcs</option>
+                                    </select>
                                 </td>
                                 <td class="py-3 px-3 text-right">
                                     <input type="number" 
@@ -284,9 +275,6 @@
             <td class="py-3 px-3 text-center font-medium text-slate-400 row-number"></td>
             <td class="py-3 px-3">
                 <div class="space-y-1.5">
-                    <select onchange="pilihMasterBahan(this, ${idx})" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-600 mb-1">
-                        ${masterBahanOptions}
-                    </select>
                     <input type="hidden" name="components[${idx}][id_bahan_baku]" id="id_bahan_${idx}" value="">
                     <input type="text" 
                            name="components[${idx}][nama_bahan_baku]" 
@@ -298,22 +286,27 @@
             </td>
             <td class="py-3 px-3 text-center">
                 <input type="number" 
-                       step="0.01" 
-                       min="0.01" 
+                       step="1" 
+                       min="1" 
                        name="components[${idx}][jumlah_kebutuhan]" 
                        id="qty_${idx}" 
-                       value="1.00" 
+                       value="1" 
                        oninput="hitungBaris(${idx})" 
                        required 
                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-500">
             </td>
             <td class="py-3 px-3 text-center">
-                <input type="text" 
-                       name="components[${idx}][satuan]" 
-                       id="satuan_${idx}" 
-                       value="Pcs" 
-                       required 
-                       class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <select name="components[${idx}][satuan]" 
+                        id="satuan_${idx}" 
+                        required 
+                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+                    <option value="">-- Pilih Satuan --</option>
+                    <option value="Gr">Gr</option>
+                    <option value="Kg">Kg</option>
+                    <option value="Pack">Pack</option>
+                    <option value="L">L</option>
+                    <option value="Pcs">Pcs</option>
+                </select>
             </td>
             <td class="py-3 px-3 text-right">
                 <input type="number" 
