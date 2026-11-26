@@ -86,7 +86,7 @@
                            min="1" 
                            name="kuantitas" 
                            id="kuantitas" 
-                           value="{{ old('kuantitas', $bom->kuantitas) }}" 
+                           value="{{ old('kuantitas', (int) $bom->kuantitas) }}" 
                            required 
                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                 </div>
