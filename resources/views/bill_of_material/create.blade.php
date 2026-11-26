@@ -299,23 +299,29 @@
             </td>
             <td class="py-3 px-3 text-center">
                 <input type="number" 
-                       step="0.01" 
-                       min="0.01" 
+                       step="1" 
+                       min="1" 
                        name="components[${idx}][jumlah_kebutuhan]" 
                        id="qty_${idx}" 
-                       value="1.00" 
+                       value="1" 
                        oninput="hitungBaris(${idx})" 
                        required 
                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-brand-500">
             </td>
-            <td class="py-3 px-3 text-center">
-                <input type="text" 
-                       name="components[${idx}][satuan]" 
-                       id="satuan_${idx}" 
-                       value="Pcs" 
-                       required 
-                       class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
-            </td>
+                <td class="py-3 px-3 text-center">
+                    <select
+                        name="components[0][satuan]" 
+                        id="satuan_0" 
+                        value="Pcs" 
+                        required 
+                        class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-center text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+
+                        <option value="">-- Pilih Satuan --</option>
+                        <option value="Gr" {{ old('satuan') == 'Gr' ? 'selected' : '' }}>Gr</option>
+                        <option value="Kg" {{ old('satuan') == 'Kg' ? 'selected' : '' }}>Kg</option>
+                        <option value="Pack" {{ old('satuan') == 'Pack' ? 'selected' : '' }}>Pack</option>
+                        <option value="L" {{ old('satuan') == 'L' ? 'selected' : '' }}>L</option>
+                </td>
             <td class="py-3 px-3 text-right">
                 <input type="number" 
                        step="0.01" 
