@@ -50,6 +50,11 @@ Route::prefix('transaksi')->name('transaksi.')->group(function () {
     Route::get('/biaya-produksi', [\App\Http\Controllers\BiayaProduksiController::class, 'index'])->name('biaya-produksi.index');
     Route::post('/biaya-produksi/allocate-ai', [\App\Http\Controllers\BiayaProduksiController::class, 'allocateWithAi'])->name('biaya-produksi.allocate-ai');
     Route::post('/biaya-produksi/simpan-harga', [\App\Http\Controllers\BiayaProduksiController::class, 'simpanHargaSaran'])->name('biaya-produksi.simpan-harga');
+
+    // Transaksi Pembelian Bahan Baku
+    Route::resource('pembelian', \App\Http\Controllers\PembelianBahanBakuController::class)->only([
+        'index', 'create', 'store', 'show'
+    ]);
 });
 
 // Alias langsung untuk kemudahan akses
