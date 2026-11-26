@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreSaleRequest;
+use App\Models\Penjualan;
+use App\Models\User;
+use App\Services\SalesService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class PenjualanController extends Controller
+{
+    protected SalesService $salesService;
+
+    public function __construct(SalesService $salesService)
+    {
+        $this->salesService = $salesService;
+    }
+
+    /**
+     * Menampilkan daftar transaksi penjualan yang berasal dari Kasir Virtual.
+     */
+    public function index(Request $request)
+    {
+        $search = $request->input('search');
+        $metode = $request->input('metode');
+
+        $query = Penjualan::with(['detailPenjualan.produk', 'user'])
+            ->orderBy('id_penjualan', 'desc');
+
+        if (!empty($search)) {
+            $query->where('nomor_transaksi', 'like', "%{$search}%");
+        }
+
+        if (!empty($metode) && in_array($metode, ['TUNAI', 'QRIS'])) {
+            $query->where('metode_bayar', $metode);
+        }
+
+        $penjualans = $query->paginate(15)->withQueryString();
+
+        $totalTransaksi = Penjualan::where('status', '!=', 'void')->count();
+        $totalOmzet = Penjualan::where('status', '!=', 'void')->sum('total_transaksi');
+        $omzetTunai = Penjualan::where('status', '!=', 'void')->where('metode_bayar', 'TUNAI')->sum('total_transaksi');
+        $omzetQris = Penjualan::where('status', '!=', 'void')->where('metode_bayar', 'QRIS')->sum('total_transaksi');
+
+        return view('penjualan.index', compact(
+            'penjualans',
+            'search',
+            'metode',
+            'totalTransaksi',
+            'totalOmzet',
+            'omzetTunai',
+            'omzetQris'
+        ));
+    }
+
+    /**
+     * Menampilkan detail satu transaksi penjualan.
+     */
+    public function show($id)
+    {
+        $penjualan = Penjualan::with(['detailPenjualan.produk', 'user'])->findOrFail($id);
+
+        return view('penjualan.show', compact('penjualan'));
+    }
+
+    /**
+     * Menyimpan transaksi penjualan dari Kasir Virtual (Web Session).
+     */
+    public function checkout(StoreSaleRequest $request): JsonResponse
+    {
+        $user = Auth::user() ?? User::first();
+        $payload = $request->validated();
+        $payload['id_umkm'] = $user->id_umkm ?? 1;
+        $payload['id_user'] = $user->id_user ?? 1;
+
+        $sale = $this->salesService->createSale($payload);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Transaksi penjualan berhasil disimpan.',
+            'data' => [
+                'id_penjualan'    => $sale->id_penjualan,
+                'nomor_transaksi' => $sale->nomor_transaksi,
+                'client_uuid'     => $sale->client_uuid,
+                'tanggal'         => $sale->tanggal->toDateString(),
+                'total_transaksi' => (float) $sale->total_transaksi,
+                'uang_diterima'   => (float) $sale->uang_diterima,
+                'kembalian'       => (float) $sale->kembalian,
+                'metode_bayar'    => $sale->metode_bayar,
+                'status'          => $sale->status,
+            ],
+        ]);
+    }
+}

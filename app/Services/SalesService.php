@@ -51,7 +51,7 @@ class SalesService
             }
 
             $padded = str_pad((string) $nextNum, 4, '0', STR_PAD_LEFT);
-            return "TRX-{$dateCode}-{$padded}";
+            return "INV-{$dateCode}-{$padded}";
         }, 3);
     }
 
@@ -111,6 +111,9 @@ class SalesService
 
                 // Pengurangan stok produk (A-06)
                 $produk->decrement('stok', (float) $qty);
+                if (!is_null($produk->jumlah_produk)) {
+                    $produk->decrement('jumlah_produk', (int) $qty);
+                }
 
                 $processedItems[] = [
                     'id_produk' => $produk->id_produk,
