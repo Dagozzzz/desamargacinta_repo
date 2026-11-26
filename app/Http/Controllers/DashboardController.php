@@ -15,7 +15,10 @@ class DashboardController extends Controller
         $totalProduk = Produk::count();
         $totalBahanBaku = BahanBaku::count();
         $recentBoms = BillOfMaterial::with(['details', 'produk'])->latest()->take(5)->get();
+        $lowStockProducts = Produk::where('stok', '<=', 10)
+            ->orderBy('stok', 'asc')
+            ->get();
 
-        return view('dashboard', compact('totalBom', 'totalProduk', 'totalBahanBaku', 'recentBoms'));
+        return view('dashboard', compact('totalBom', 'totalProduk', 'totalBahanBaku', 'recentBoms', 'lowStockProducts'));
     }
 }

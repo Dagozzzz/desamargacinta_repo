@@ -52,7 +52,7 @@
                     @forelse($produks as $item)
                         <tr class="hover:bg-slate-50/60 transition">
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-700">
-                                #{{ $item->id_produk }}
+                                #{{ $produks->firstItem() + $loop->index }}
                             </td>
                             <td class="py-3.5 px-4 font-semibold text-slate-900">
                                 <i class="fa-solid fa-box text-blue-500 mr-2"></i>
@@ -68,7 +68,7 @@
                                 @endif
                             </td> -->
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
-                                {{ number_format($item->jumlah_produk) }} Unit
+                                {{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} Unit
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">

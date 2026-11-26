@@ -127,5 +127,61 @@
         </div>
     </div>
 
+    <!-- Peringatan Stok Menipis (Produk Jadi) -->
+    <div class="bg-white rounded-2xl border {{ $lowStockProducts->isNotEmpty() ? 'border-amber-200' : 'border-slate-200' }} shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between {{ $lowStockProducts->isNotEmpty() ? 'bg-amber-50/60' : '' }}">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg {{ $lowStockProducts->isNotEmpty() ? 'bg-amber-100 text-amber-600' : 'bg-emerald-100 text-emerald-600' }} flex items-center justify-center">
+                    <i class="fa-solid {{ $lowStockProducts->isNotEmpty() ? 'fa-triangle-exclamation' : 'fa-circle-check' }}"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">Peringatan Stok Menipis (Produk Jadi)</h3>
+                    <p class="text-xs text-slate-500">Produk dengan sisa stok &le; 10 unit yang perlu segera diproduksi ulang</p>
+                </div>
+            </div>
+            <a href="{{ route('master.produk.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">
+                Kelola Produk &rarr;
+            </a>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm text-slate-600">
+                <thead class="bg-slate-50 text-xs uppercase font-semibold text-slate-500 tracking-wider">
+                    <tr>
+                        <th class="py-3 px-4">Nama Produk</th>
+                        <th class="py-3 px-4 text-center">Sisa Stok</th>
+                        <th class="py-3 px-4 text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($lowStockProducts as $produk)
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="py-3 px-4 font-semibold text-slate-900">
+                                <i class="fa-solid fa-box text-amber-500 mr-2"></i>
+                                {{ $produk->nama_produk }}
+                            </td>
+                            <td class="py-3 px-4 text-center font-mono font-bold {{ $produk->stok <= 0 ? 'text-rose-600' : 'text-amber-700' }}">
+                                {{ number_format((float) $produk->stok) }} {{ $produk->satuan ?? 'Unit' }}
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                @if($produk->stok <= 0)
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Habis</span>
+                                @else
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Menipis</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="py-6 text-center text-xs text-slate-500">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Semua stok produk jadi masih aman (&gt; 10 unit).
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
 </div>
 @endsection

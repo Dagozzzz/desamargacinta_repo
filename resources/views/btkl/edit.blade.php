@@ -44,7 +44,7 @@
                     </div>
                     <input type="number" 
                            step="0.01" 
-                           min="0" 
+                           min="1" 
                            name="tarif_per_jam" 
                            id="tarif_per_jam" 
                            value="{{ old('tarif_per_jam', $item->tarif_per_jam) }}" 

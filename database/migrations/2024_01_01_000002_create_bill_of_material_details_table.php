@@ -19,7 +19,7 @@ return new class extends Migration
 
             // Relasi opsional ke tabel bahan_baku jika ada
             if (Schema::hasTable('bahan_baku')) {
-                $table->integer('id_bahan_baku')->nullable()->index();
+                $table->unsignedBigInteger('id_bahan_baku')->nullable()->index();
                 $table->foreign('id_bahan_baku')
                       ->references('id_bahan_baku')
                       ->on('bahan_baku')

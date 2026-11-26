@@ -14,7 +14,10 @@ class BiayaOverheadPabrik extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'id_biaya_produksi',
         'komponen_biaya',
+        'jenis_biaya',
+        'nominal',
         'total_biaya',
     ];
 

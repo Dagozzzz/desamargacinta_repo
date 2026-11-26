@@ -14,8 +14,8 @@ class StoreBiayaTenagaKerjaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'pekerja'       => 'required|string|max:100',
-            'tarif_per_jam' => 'required|numeric|min:0',
+            'pekerja'       => 'required|string|max:50',
+            'tarif_per_jam' => 'required|numeric|min:1',
         ];
     }
 

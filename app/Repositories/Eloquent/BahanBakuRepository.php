@@ -59,10 +59,14 @@ class BahanBakuRepository implements BahanBakuRepositoryInterface
             }
 
             return $this->model->create([
+                'id_umkm'         => 1,
+                'kode_bahan'      => 'BB-' . strtoupper(substr(uniqid(), -6)),
                 'id_detail_bom'   => $idDetailBom,
                 'nama_bahan_baku' => $data['nama_bahan_baku'],
                 'satuan'          => $data['satuan'],
                 'harga_beli'      => $data['harga_beli'] ?? 0.00,
+                'harga_satuan'    => $data['harga_beli'] ?? 0.00,
+                'stok'            => $data['stok'] ?? 0.00,
             ]);
         });
     }

@@ -31,6 +31,10 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Alpine.js untuk komponen interaktif dan Kasir Visual -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    <script src="/js/pos-offline/db.js"></script>
+
     <style>
         /* Pulse wave animation for Voice Recording */
         @keyframes soundwave {
@@ -42,6 +46,16 @@
         .animate-wave-3 { animation: soundwave 0.8s ease-in-out infinite 0.3s; }
         .animate-wave-4 { animation: soundwave 1.1s ease-in-out infinite 0.45s; }
         .animate-wave-5 { animation: soundwave 0.9s ease-in-out infinite 0.2s; }
+
+        /* Hilangkan panah atas/bawah bawaan pada semua input angka/harga */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex">
@@ -137,9 +151,16 @@
 
                     <!-- Penjualan (Kasir) -->
                     <a href="/pos" 
-                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors">
-                        <i class="fa-solid fa-cash-register w-5 text-center mr-3 text-sm text-emerald-400"></i>
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium {{ request()->is('pos*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }} transition-colors">
+                        <i class="fa-solid fa-cash-register w-5 text-center mr-3 text-sm {{ request()->is('pos*') ? 'text-white' : 'text-emerald-400' }}"></i>
                         <span class="flex-1">Penjualan (Kasir)</span>
+                    </a>
+
+                    <!-- Riwayat Transaksi Penjualan -->
+                    <a href="{{ route('transaksi.penjualan.index') }}" 
+                       class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium {{ request()->routeIs('transaksi.penjualan.*') ? 'bg-brand-600 text-white shadow-md font-bold' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }} transition-colors">
+                        <i class="fa-solid fa-receipt w-5 text-center mr-3 text-sm {{ request()->routeIs('transaksi.penjualan.*') ? 'text-white' : 'text-amber-400' }}"></i>
+                        <span class="flex-1">Riwayat Penjualan</span>
                     </a>
 
                 </div>

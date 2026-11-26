@@ -39,9 +39,12 @@ class BiayaOverheadPabrikRepository implements BiayaOverheadPabrikRepositoryInte
 
     public function create(array $data): BiayaOverheadPabrik
     {
+        $nominal = $data['total_biaya'] ?? $data['nominal'] ?? 0.00;
         return $this->model->create([
             'komponen_biaya' => $data['komponen_biaya'],
-            'total_biaya'    => $data['total_biaya'] ?? 0.00,
+            'total_biaya'    => $nominal,
+            'nominal'        => $nominal,
+            'jenis_biaya'    => $data['jenis_biaya'] ?? 'variabel',
         ]);
     }
 
