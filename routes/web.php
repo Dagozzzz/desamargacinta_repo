@@ -51,10 +51,6 @@ Route::prefix('transaksi')->name('transaksi.')->group(function () {
     Route::post('/biaya-produksi/allocate-ai', [\App\Http\Controllers\BiayaProduksiController::class, 'allocateWithAi'])->name('biaya-produksi.allocate-ai');
     Route::post('/biaya-produksi/simpan-harga', [\App\Http\Controllers\BiayaProduksiController::class, 'simpanHargaSaran'])->name('biaya-produksi.simpan-harga');
 
-    // Transaksi Pembelian Bahan Baku
-    Route::resource('pembelian', \App\Http\Controllers\PembelianBahanBakuController::class)->only([
-        'index', 'create', 'store', 'show'
-    ]);
     // Riwayat Transaksi Penjualan (dari Kasir Virtual)
     Route::get('/penjualan', [\App\Http\Controllers\PenjualanController::class, 'index'])->name('penjualan.index');
     Route::get('/penjualan/{id}', [\App\Http\Controllers\PenjualanController::class, 'show'])->name('penjualan.show');

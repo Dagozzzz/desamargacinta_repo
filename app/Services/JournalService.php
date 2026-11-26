@@ -138,33 +138,6 @@ class JournalService
     }
 
     /**
-     * Buat Jurnal Pembelian Bahan Baku Tunai (AB-05 / KF-019)
-     * Debit 1105 Persediaan Bahan Baku (atau 1201), Kredit 1101 Kas Toko / Tunai
-     */
-    public function recordPurchaseJournal(int $idUmkm, string $nomorBukti, string $tanggal, string $nominal, string $namaBahan): void
-    {
-        // Cari akun persediaan bahan baku (1105 atau 1201)
-        $akunBahan = Coa::where('kode_akun', '1105')->exists() ? '1105' : (Coa::where('kode_akun', '1201')->exists() ? '1201' : '1104');
-
-        $entries = [
-            [
-                'kode_akun'  => $akunBahan,
-                'keterangan' => "Pembelian Bahan Baku - {$namaBahan} ({$nomorBukti})",
-                'debit'      => $nominal,
-                'kredit'     => '0.00',
-            ],
-            [
-                'kode_akun'  => '1101',
-                'keterangan' => "Kas Keluar Pembelian Bahan Baku - {$namaBahan} ({$nomorBukti})",
-                'debit'      => '0.00',
-                'kredit'     => $nominal,
-            ],
-        ];
-
-        $this->recordBalancedJournal($idUmkm, $nomorBukti, $tanggal, $entries);
-    }
-
-    /**
      * Buat Jurnal Pembalik untuk Transaksi Retur/Void (AB-04, AB-05, G-02)
      * Membalik seluruh posisi Debit dan Kredit transaksi asal
      */
