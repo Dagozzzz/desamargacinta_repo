@@ -44,7 +44,7 @@
                     </div>
                     <input type="number" 
                            step="0.01" 
-                           min="0" 
+                           min="1" 
                            name="total_biaya" 
                            id="total_biaya" 
                            value="{{ old('total_biaya', $item->total_biaya) }}" 
