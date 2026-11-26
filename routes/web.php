@@ -55,3 +55,24 @@ Route::prefix('transaksi')->name('transaksi.')->group(function () {
 // Alias langsung untuk kemudahan akses
 Route::get('/biaya-produksi', fn() => redirect()->route('transaksi.biaya-produksi.index'));
 Route::get('/kalkulator-hpp', fn() => redirect()->route('transaksi.biaya-produksi.index'));
+
+// Kasir Virtual / Penjualan (Image-based POS)
+Route::get('/pos', function () {
+    $products = \App\Models\Produk::where('status_aktif', true)
+        ->orWhereNull('status_aktif')
+        ->get()
+        ->map(function ($p) {
+            return [
+                'id_produk'   => $p->id_produk,
+                'nama_produk' => $p->nama_produk,
+                'kategori'    => $p->kategori ?? 'pangan',
+                'harga_jual'  => (float) ($p->harga_jual ?? 0),
+                'satuan'      => $p->satuan ?? 'unit',
+                'gambar_url'  => $p->gambar_url ?: '/images/placeholder-product.svg',
+            ];
+        });
+
+    return view('pos.index', compact('products'));
+})->name('pos.index');
+Route::get('/kasir-virtual', fn() => redirect()->route('pos.index'))->name('kasir.virtual');
+

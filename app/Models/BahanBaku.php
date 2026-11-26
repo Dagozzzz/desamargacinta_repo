@@ -16,10 +16,14 @@ class BahanBaku extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'id_umkm',
         'id_detail_bom',
+        'kode_bahan',
         'nama_bahan_baku',
         'satuan',
         'harga_beli',
+        'harga_satuan',
+        'stok',
     ];
 
     protected $casts = [

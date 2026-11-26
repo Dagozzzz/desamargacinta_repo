@@ -18,7 +18,7 @@ return new class extends Migration
             
             // Relasi opsional ke tabel produk jika ada
             if (Schema::hasTable('produk')) {
-                $table->integer('id_produk')->nullable()->index();
+                $table->unsignedBigInteger('id_produk')->nullable()->index();
                 $table->foreign('id_produk')
                       ->references('id_produk')
                       ->on('produk')

@@ -31,6 +31,10 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Alpine.js untuk komponen interaktif dan Kasir Visual -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.5/dist/cdn.min.js"></script>
+    <script src="/js/pos-offline/db.js"></script>
+
     <style>
         /* Pulse wave animation for Voice Recording */
         @keyframes soundwave {
