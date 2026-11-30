@@ -19,6 +19,8 @@ class DetailPembelian extends Model
     protected $fillable = [
         'id_pembelian',
         'id_bahan_baku',
+        'nama_bahan_baku',
+        'satuan',
         'jumlah',
         'harga_beli',
         'subtotal',
