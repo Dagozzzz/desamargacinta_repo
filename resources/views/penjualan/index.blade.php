@@ -108,8 +108,8 @@
                                 Rp {{ number_format((float) $item->total_transaksi, 0, ',', '.') }}
                             </td>
                             <td class="py-3.5 px-4 text-center">
-                                @if($item->status === 'selesai')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Selesai</span>
+                                @if(in_array($item->status, ['selesai', 'lunas']))
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">{{ ucfirst($item->status) }}</span>
                                 @else
                                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">{{ ucfirst($item->status) }}</span>
                                 @endif

@@ -83,37 +83,46 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
-                    @php $prevBukti = null; @endphp
-                    @forelse($jurnals as $jurnal)
-                        @php
-                            $isNewGroup = ($prevBukti !== $jurnal->nomor_bukti);
-                            $prevBukti = $jurnal->nomor_bukti;
-                            $isKredit = (float)$jurnal->kredit > 0 && (float)$jurnal->debit == 0;
-                        @endphp
-                        <tr class="hover:bg-slate-50/60 transition {{ $isNewGroup && !$loop->first ? 'border-t-2 border-slate-300' : '' }}">
-                            <td class="py-3 px-4 border-r border-slate-200 text-slate-600 whitespace-nowrap font-mono text-xs">
-                                @if($isNewGroup)
-                                    {{ $jurnal->tanggal ? \Carbon\Carbon::parse($jurnal->tanggal)->format('d/m/Y') : '-' }}
-                                @endif
-                            </td>
-                            <td class="py-3 px-4 border-r border-slate-200">
-                                <div class="{{ $isKredit ? 'pl-10 text-slate-700' : 'font-semibold text-slate-900' }}">
-                                    {{ $jurnal->coa->nama_akun ?? $jurnal->keterangan }}
-                                </div>
-                                @if($isNewGroup)
-                                    <div class="text-[10px] font-mono text-slate-400 mt-0.5">{{ $jurnal->nomor_bukti }}</div>
-                                @endif
-                            </td>
-                            <td class="py-3 px-4 border-r border-slate-200 text-center font-mono font-bold text-slate-800">
-                                {{ $jurnal->kode_akun }}
-                            </td>
-                            <td class="py-3 px-4 border-r border-slate-200 text-right font-mono {{ (float)$jurnal->debit > 0 ? 'text-slate-900 font-semibold' : 'text-slate-300' }}">
-                                {{ (float)$jurnal->debit > 0 ? 'Rp' . number_format((float)$jurnal->debit, 0, ',', '.') : '' }}
-                            </td>
-                            <td class="py-3 px-4 text-right font-mono {{ (float)$jurnal->kredit > 0 ? 'text-slate-900 font-semibold' : 'text-slate-300' }}">
-                                {{ (float)$jurnal->kredit > 0 ? 'Rp' . number_format((float)$jurnal->kredit, 0, ',', '.') : '' }}
-                            </td>
-                        </tr>
+                    @php
+                        // Kelompokkan per nomor_bukti, lalu urutkan tiap grup agar Debit (> 0) di atas dan Kredit di bawah
+                        $groupedJurnals = $jurnals->getCollection()->groupBy('nomor_bukti')->map(function ($rows) {
+                            return $rows->sortByDesc(fn($row) => (float) $row->debit > 0 ? 1 : 0)->values();
+                        });
+                        $isFirstGroup = true;
+                    @endphp
+
+                    @forelse($groupedJurnals as $nomorBukti => $rows)
+                        @foreach($rows as $jurnal)
+                            @php
+                                $isFirstRowInGroup = $loop->first;
+                                $isKredit = (float) $jurnal->kredit > 0 && (float) $jurnal->debit == 0;
+                            @endphp
+                            <tr class="hover:bg-slate-50/60 transition {{ $isFirstRowInGroup && !$isFirstGroup ? 'border-t-2 border-slate-300' : '' }}">
+                                <td class="py-3 px-4 border-r border-slate-200 text-slate-600 whitespace-nowrap font-mono text-xs">
+                                    @if($isFirstRowInGroup)
+                                        {{ $jurnal->tanggal ? \Carbon\Carbon::parse($jurnal->tanggal)->format('d/m/Y') : '-' }}
+                                    @endif
+                                </td>
+                                <td class="py-3 px-4 border-r border-slate-200">
+                                    <div class="{{ $isKredit ? 'pl-10 text-slate-700' : 'font-semibold text-slate-900' }}">
+                                        {{ $jurnal->coa->nama_akun ?? $jurnal->keterangan }}
+                                    </div>
+                                    @if($isFirstRowInGroup)
+                                        <div class="text-[10px] font-mono text-slate-400 mt-0.5">{{ $jurnal->nomor_bukti }}</div>
+                                    @endif
+                                </td>
+                                <td class="py-3 px-4 border-r border-slate-200 text-center font-mono font-bold text-slate-800">
+                                    {{ $jurnal->kode_akun }}
+                                </td>
+                                <td class="py-3 px-4 border-r border-slate-200 text-right font-mono {{ (float)$jurnal->debit > 0 ? 'text-slate-900 font-semibold' : 'text-slate-300' }}">
+                                    {{ (float)$jurnal->debit > 0 ? 'Rp' . number_format((float)$jurnal->debit, 0, ',', '.') : '' }}
+                                </td>
+                                <td class="py-3 px-4 text-right font-mono {{ (float)$jurnal->kredit > 0 ? 'text-slate-900 font-semibold' : 'text-slate-300' }}">
+                                    {{ (float)$jurnal->kredit > 0 ? 'Rp' . number_format((float)$jurnal->kredit, 0, ',', '.') : '' }}
+                                </td>
+                            </tr>
+                        @endforeach
+                        @php $isFirstGroup = false; @endphp
                     @empty
                         <tr>
                             <td colspan="5" class="py-12 text-center text-slate-400">

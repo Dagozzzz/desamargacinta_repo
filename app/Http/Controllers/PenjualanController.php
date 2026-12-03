@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\SalesTransactionException;
 use App\Http\Requests\StoreSaleRequest;
 use App\Models\Penjualan;
 use App\Models\Umkm;
@@ -92,7 +93,19 @@ class PenjualanController extends Controller
         $payload['id_umkm'] = $user->id_umkm ?? $idUmkm;
         $payload['id_user'] = $user->id_user;
 
-        $sale = $this->salesService->createSale($payload);
+        try {
+            $sale = $this->salesService->createSale($payload);
+        } catch (SalesTransactionException $e) {
+            return response()->json([
+                'success'    => false,
+                'error_code' => $e->getErrorCode(),
+                'message'    => $e->getMessage(),
+            ], $e->getHttpStatusCode());
+        }
+
+        $updatedStocks = $sale->detailPenjualan->mapWithKeys(function ($detail) {
+            return [$detail->id_produk => (float) ($detail->produk->stok ?? $detail->produk->jumlah_produk ?? 0)];
+        });
 
         return response()->json([
             'success' => true,
@@ -107,6 +120,7 @@ class PenjualanController extends Controller
                 'kembalian'       => (float) $sale->kembalian,
                 'metode_bayar'    => $sale->metode_bayar,
                 'status'          => $sale->status,
+                'updated_stocks'  => $updatedStocks,
             ],
         ]);
     }

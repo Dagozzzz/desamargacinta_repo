@@ -13,17 +13,17 @@
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Kalkulator HPP dan harga jual</h1>
         </div>
         <div class="flex items-center gap-2.5">
-            <a href="#riwayat" class="px-4 py-2 bg-white hover:bg-slate-50 text-emerald-700 border border-emerald-300 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center">
+            <!-- <a href="#riwayat" class="px-4 py-2 bg-white hover:bg-slate-50 text-emerald-700 border border-emerald-300 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center">
                 <i class="fa-solid fa-clock-rotate-left mr-2"></i> Riwayat HPP
-            </a>
-            <form action="{{ route('transaksi.biaya-produksi.simpan-harga') }}" method="POST">
+            </a> -->
+            <!-- <form action="{{ route('transaksi.biaya-produksi.simpan-harga') }}" method="POST">
                 @csrf
                 <input type="hidden" name="bom_id" value="{{ $activeBom?->id }}">
                 <input type="hidden" name="harga_saran" value="{{ $hargaSaran }}">
                 <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm transition flex items-center">
                     <i class="fa-solid fa-check mr-2"></i> Simpan harga saran
                 </button>
-            </form>
+            </form> -->
         </div>
     </div>
 
@@ -57,7 +57,7 @@
                 <!-- Card Header -->
                 <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Rincian biaya per batch</h2>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Rincian Biaya Produksi</h2>
                         @if($activeBom)
                             <p class="text-xs text-slate-400 mt-0.5">Sumber: {{ $activeBom->kode_bom }} — {{ $activeBom->nama_bom }}</p>
                         @endif
