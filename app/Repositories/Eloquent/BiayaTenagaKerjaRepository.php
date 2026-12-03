@@ -16,14 +16,22 @@ class BiayaTenagaKerjaRepository implements BiayaTenagaKerjaRepositoryInterface
         $this->model = $model;
     }
 
-    public function getPaginated(int $perPage = 10, ?string $search = null): LengthAwarePaginator
+    public function getPaginated(int $perPage = 10, ?string $search = null, ?int $bomId = null): LengthAwarePaginator
     {
-        $query = $this->model->newQuery();
+        $query = $this->model->with(['billOfMaterial.details', 'billOfMaterial.produk']);
+
+        if (!empty($bomId)) {
+            $query->where('bill_of_material_id', $bomId);
+        }
 
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('pekerja', 'like', "%{$search}%")
-                  ->orWhere('peran_pekerja', 'like', "%{$search}%");
+                  ->orWhere('peran_pekerja', 'like', "%{$search}%")
+                  ->orWhereHas('billOfMaterial', function ($bomQuery) use ($search) {
+                      $bomQuery->where('kode_bom', 'like', "%{$search}%")
+                               ->orWhere('nama_bom', 'like', "%{$search}%");
+                  });
             });
         }
 
@@ -32,23 +40,30 @@ class BiayaTenagaKerjaRepository implements BiayaTenagaKerjaRepositoryInterface
 
     public function getAll(): Collection
     {
-        return $this->model->orderBy('pekerja', 'asc')->get();
+        return $this->model->with('billOfMaterial')->orderBy('pekerja', 'asc')->get();
     }
 
     public function findById(int $id): ?BiayaTenagaKerja
     {
-        return $this->model->where('id_btkl', $id)->orWhere('id_btk', $id)->firstOrFail();
+        return $this->model->with(['billOfMaterial.details', 'billOfMaterial.produk'])
+            ->where('id_btkl', $id)
+            ->orWhere('id_btk', $id)
+            ->firstOrFail();
     }
 
     public function create(array $data): BiayaTenagaKerja
     {
         $tarif = (float) $data['tarif_per_jam'];
+        $jamKerja = isset($data['jam_kerja']) && (float) $data['jam_kerja'] > 0 ? (float) $data['jam_kerja'] : 1.00;
+        $totalBtkl = $jamKerja * $tarif;
+
         $item = $this->model->create([
-            'pekerja'       => $data['pekerja'],
-            'peran_pekerja' => $data['pekerja'],
-            'jam_kerja'     => 1.00,
-            'tarif_per_jam' => $tarif,
-            'total_btkl'    => $tarif,
+            'bill_of_material_id' => !empty($data['bill_of_material_id']) ? (int) $data['bill_of_material_id'] : null,
+            'pekerja'             => $data['pekerja'],
+            'peran_pekerja'       => $data['pekerja'],
+            'jam_kerja'           => $jamKerja,
+            'tarif_per_jam'       => $tarif,
+            'total_btkl'          => $totalBtkl,
         ]);
 
         // Sinkronkan id_btk dengan primary key auto-increment id_btkl
@@ -62,11 +77,20 @@ class BiayaTenagaKerjaRepository implements BiayaTenagaKerjaRepositoryInterface
     {
         $item = $this->findById($id);
         $tarif = (float) $data['tarif_per_jam'];
+        $jamKerja = isset($data['jam_kerja']) && (float) $data['jam_kerja'] > 0
+            ? (float) $data['jam_kerja']
+            : ((float) ($item->jam_kerja ?: 1.00));
+        $totalBtkl = $jamKerja * $tarif;
+
         $item->update([
-            'pekerja'       => $data['pekerja'],
-            'peran_pekerja' => $data['pekerja'],
-            'tarif_per_jam' => $tarif,
-            'total_btkl'    => $tarif,
+            'bill_of_material_id' => array_key_exists('bill_of_material_id', $data)
+                ? (!empty($data['bill_of_material_id']) ? (int) $data['bill_of_material_id'] : null)
+                : $item->bill_of_material_id,
+            'pekerja'             => $data['pekerja'],
+            'peran_pekerja'       => $data['pekerja'],
+            'jam_kerja'           => $jamKerja,
+            'tarif_per_jam'       => $tarif,
+            'total_btkl'          => $totalBtkl,
         ]);
         return $item;
     }

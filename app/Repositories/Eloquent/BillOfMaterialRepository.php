@@ -46,7 +46,7 @@ class BillOfMaterialRepository implements BillOfMaterialRepositoryInterface
 
     public function findById(int $id): ?BillOfMaterial
     {
-        return $this->model->with(['details.bahanBaku', 'produk'])->findOrFail($id);
+        return $this->model->with(['details.bahanBaku', 'produk', 'btklItems', 'bopItems'])->findOrFail($id);
     }
 
     public function create(array $data): BillOfMaterial

@@ -28,12 +28,43 @@
             </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 text-purple-900">
-            <span class="text-[11px] font-semibold text-purple-700 uppercase tracking-wider block">Tarif Upah Per Jam Kerja</span>
-            <span class="text-2xl font-extrabold font-mono text-purple-800 block mt-1">
-                Rp {{ number_format($item->tarif_per_jam, 0, ',', '.') }} / Jam
-            </span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Jam Kerja / Batch</span>
+                <span class="text-xl font-extrabold font-mono text-slate-800 block mt-1">
+                    {{ rtrim(rtrim(number_format((float) ($item->jam_kerja ?: 1), 2, ',', '.'), '0'), ',') }} Jam
+                </span>
+            </div>
+            <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 text-purple-900">
+                <span class="text-[11px] font-semibold text-purple-700 uppercase tracking-wider block">Tarif Upah Per Jam</span>
+                <span class="text-xl font-extrabold font-mono text-purple-800 block mt-1">
+                    Rp {{ number_format($item->tarif_per_jam, 0, ',', '.') }}
+                </span>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider block">Total BTKL / Batch</span>
+                <span class="text-xl font-extrabold font-mono text-emerald-800 block mt-1">
+                    Rp {{ number_format((float) $item->total_btkl, 0, ',', '.') }}
+                </span>
+            </div>
         </div>
+
+        @if($item->billOfMaterial)
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">
+                        <i class="fa-solid fa-sitemap text-purple-600 mr-1.5"></i>
+                        Terhubung ke BOM: {{ $item->billOfMaterial->kode_bom }} — {{ $item->billOfMaterial->nama_bom }}
+                    </span>
+                    <a href="{{ route('master.bill-of-material.show', $item->billOfMaterial->id) }}" class="text-xs font-semibold text-brand-700 hover:underline">
+                        Lihat Detail BOM
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500">
+                    Output standar: {{ rtrim(rtrim(number_format($item->billOfMaterial->kuantitas, 2, ',', '.'), '0'), ',') }} {{ $item->billOfMaterial->satuan }} | Komponen: {{ $item->billOfMaterial->details->pluck('nama_bahan_baku')->join(', ') ?: '-' }}
+                </p>
+            </div>
+        @endif
     </div>
 
 </div>

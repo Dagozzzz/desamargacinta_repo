@@ -18,13 +18,16 @@ class BiayaTenagaKerjaLangsung extends Model
 
     protected $fillable = [
         'id_biaya_produksi',
+        'bill_of_material_id',
         'peran_pekerja',
+        'pekerja',
         'jam_kerja',
         'tarif_per_jam',
         'total_btkl',
     ];
 
     protected $casts = [
+        'bill_of_material_id' => 'integer',
         'jam_kerja' => 'decimal:2',
         'tarif_per_jam' => 'decimal:2',
         'total_btkl' => 'decimal:2',
@@ -33,5 +36,10 @@ class BiayaTenagaKerjaLangsung extends Model
     public function biayaProduksi(): BelongsTo
     {
         return $this->belongsTo(BiayaProduksi::class, 'id_biaya_produksi', 'id_biaya_produksi');
+    }
+
+    public function billOfMaterial(): BelongsTo
+    {
+        return $this->belongsTo(BillOfMaterial::class, 'bill_of_material_id', 'id');
     }
 }

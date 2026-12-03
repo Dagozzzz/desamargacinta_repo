@@ -27,19 +27,20 @@ class BiayaProduksiController extends Controller
      */
     public function index(Request $request)
     {
-        // Ambil semua daftar BOM / Produk untuk pill tab filter di bagian atas
-        $boms = BillOfMaterial::with(['details', 'produk'])->get();
+        // Ambil semua daftar BOM beserta relasi detail bahan, produk, BTKL, dan BOP
+        $boms = BillOfMaterial::with(['details', 'produk', 'btklItems', 'bopItems'])->get();
         $produks = Produk::all();
 
         // Tentukan BOM yang sedang aktif dipilih
         $selectedBomId = $request->get('bom_id', $boms->first()?->id);
         $activeBom = $boms->firstWhere('id', $selectedBomId) ?: $boms->first();
 
-        // Default batch kuantitas
-        $batchKuantitas = (float) ($activeBom?->kuantitas ?: 20.0);
-        $namaProduk = $activeBom?->produk?->nama_produk ?: ($activeBom?->nama_bom ?: 'Kerupuk Ikan 250g');
+        // Default batch kuantitas dan satuan dari BOM
+        $batchKuantitas = (float) ($activeBom?->kuantitas ?: 1.0);
+        $satuanOutput = strtolower($activeBom?->satuan ?: 'unit');
+        $namaProduk = $activeBom?->produk?->nama_produk ?: ($activeBom?->nama_bom ?: 'Belum ada BOM');
 
-        // 1. Hitung Bahan Baku (BBB)
+        // 1. Hitung Bahan Baku (BBB) murni dari isi detail BOM
         $bahanItems = [];
         $subtotalBahan = 0.0;
         if ($activeBom && $activeBom->details->count() > 0) {
@@ -49,61 +50,112 @@ class BiayaProduksiController extends Controller
                 $bahanItems[] = [
                     'nama_bahan' => $d->nama_bahan_baku ?: 'Bahan Baku',
                     'jumlah'     => (float) $d->jumlah_kebutuhan,
-                    'satuan'     => $d->satuan ?: 'kg',
+                    'satuan'     => $d->satuan ?: 'unit',
                     'harga'      => (float) $d->harga_satuan,
-                    'formula'    => ((float) $d->jumlah_kebutuhan) . ' ' . $d->satuan . ' x Rp ' . number_format((float) $d->harga_satuan, 0, ',', '.'),
+                    'formula'    => rtrim(rtrim(number_format((float) $d->jumlah_kebutuhan, 2, ',', '.'), '0'), ',') . ' ' . $d->satuan . ' x Rp ' . number_format((float) $d->harga_satuan, 0, ',', '.'),
                     'biaya'      => $sub,
                 ];
             }
-        } else {
-            // Data demo realistis default persis foto jika master BOM belum lengkap
-            $bahanItems = [
-                ['nama_bahan' => 'Ikan tongkol segar', 'formula' => '5 kg x Rp 32.000', 'biaya' => 160000.0],
-                ['nama_bahan' => 'Tepung tapioka',     'formula' => '4 kg x Rp 13.000', 'biaya' => 52000.0],
-                ['nama_bahan' => 'Bumbu dan garam',    'formula' => '1 paket',          'biaya' => 18000.0],
-                ['nama_bahan' => 'Kemasan',            'formula' => '20 pcs x Rp 1.000','biaya' => 20000.0],
-            ];
-            $subtotalBahan = 250000.0;
         }
 
-        // 2. Alokasikan Tenaga Kerja (BTKL) & Overhead Pabrik (BOP) via AI Allocator Service
-        $alokasiAi = $this->allocatorService->allocateLaborAndOverhead(
-            $activeBom?->produk,
-            $activeBom,
-            $batchKuantitas
-        );
+        // 2. Ambil Tenaga Kerja (BTKL) & Overhead Pabrik (BOP) murni dari master yang tertaut ke BOM
+        $btklItems = [];
+        $totalBtkl = 0.0;
+        if ($activeBom && $activeBom->btklItems->isNotEmpty()) {
+            foreach ($activeBom->btklItems as $row) {
+                $jam = (float) ($row->jam_kerja ?: 1.0);
+                $tarif = (float) $row->tarif_per_jam;
+                $sub = (float) $row->total_btkl;
+                if ($sub <= 0) {
+                    $sub = $jam * $tarif;
+                }
+                $totalBtkl += $sub;
+                $btklItems[] = [
+                    'id_btkl'       => $row->id_btkl ?? $row->id_btk,
+                    'pekerja'       => $row->pekerja,
+                    'jam_kerja'     => $jam,
+                    'tarif_per_jam' => $tarif,
+                    'total_btkl'    => $sub,
+                    'formula_teks'  => rtrim(rtrim(number_format($jam, 2, ',', '.'), '0'), ',') . ' jam x Rp ' . number_format($tarif, 0, ',', '.'),
+                ];
+            }
+        }
 
-        $btkl = $alokasiAi['btkl'];
-        $bop = $alokasiAi['bop'];
+        $bopItems = [];
+        $totalBop = 0.0;
+        if ($activeBom && $activeBom->bopItems->isNotEmpty()) {
+            foreach ($activeBom->bopItems as $row) {
+                $biaya = (float) $row->total_biaya;
+                $totalBop += $biaya;
+                $bopItems[] = [
+                    'id_bop'         => $row->id_bop,
+                    'komponen_biaya' => $row->komponen_biaya,
+                    'dasar_alokasi'  => 'Master BOP (' . ucfirst($row->jenis_biaya ?? 'variabel') . ')',
+                    'biaya'          => $biaya,
+                ];
+            }
+        }
 
-        // 3. Rekapitulasi Total HPP Batch & Per Bungkus/Unit
+        $btkl = [
+            'items'           => $btklItems,
+            'pekerja'         => $btklItems[0]['pekerja'] ?? 'Belum ada BTKL untuk BOM ini',
+            'formula_teks'    => $btklItems[0]['formula_teks'] ?? '-',
+            'total_btkl'      => $totalBtkl,
+            'has_master_data' => !empty($btklItems),
+        ];
+
+        $bop = [
+            'items'           => $bopItems,
+            'total_bop'       => $totalBop,
+            'has_master_data' => !empty($bopItems),
+        ];
+
+        $alokasiAi = [
+            'sumber' => $activeBom
+                ? "Data Terintegrasi BOM ({$activeBom->kode_bom})"
+                : 'Belum Ada BOM',
+            'analisis' => !$activeBom
+                ? 'Buat Bill of Material (BOM) terlebih dahulu untuk memulai perhitungan HPP.'
+                : (($btkl['has_master_data'] && $bop['has_master_data'])
+                    ? "Seluruh komponen BBB, BTKL, dan BOP diambil langsung dari data Master yang terhubung ke BOM {$activeBom->kode_bom} ({$activeBom->nama_bom}) tanpa estimasi acak."
+                    : "Data BBB diambil dari {$activeBom->kode_bom}. Lengkapi input BTKL dan BOP yang tertaut ke BOM ini agar perhitungan HPP 100% akurat."),
+        ];
+
+        // 3. Rekapitulasi Total HPP Batch & Per Unit
         $totalBatch = $subtotalBahan + $btkl['total_btkl'] + $bop['total_bop'];
         $hppPerUnit = $batchKuantitas > 0 ? ($totalBatch / $batchKuantitas) : 0;
 
         // Persentase komposisi biaya (untuk bar progress)
-        $pctBahan = $totalBatch > 0 ? round(($subtotalBahan / $totalBatch) * 100) : 83;
-        $pctTenagaKerja = $totalBatch > 0 ? round(($btkl['total_btkl'] / $totalBatch) * 100) : 11;
-        $pctOverhead = $totalBatch > 0 ? (100 - $pctBahan - $pctTenagaKerja) : 6;
+        $pctBahan = $totalBatch > 0 ? (int) round(($subtotalBahan / $totalBatch) * 100) : 0;
+        $pctTenagaKerja = $totalBatch > 0 ? (int) round(($btkl['total_btkl'] / $totalBatch) * 100) : 0;
+        $pctOverhead = $totalBatch > 0 ? max(0, 100 - $pctBahan - $pctTenagaKerja) : 0;
 
-        // 4. Auto-Margin Simulator (Default target margin 35% persis foto)
+        // 4. Auto-Margin Simulator (Default target margin 35%)
         $targetMargin = (float) $request->get('target_margin', 35.0);
-        $simulasi = $this->guardrailService->simulateSellingPrice($hppPerUnit, $targetMargin);
+        if ($hppPerUnit > 0) {
+            $simulasi = $this->guardrailService->simulateSellingPrice($hppPerUnit, $targetMargin);
+            $rawHargaSaran = (float) $simulasi['harga_jual_murni'];
+            $hargaSaran = ceil($rawHargaSaran / 500) * 500;
+            $labaPerBungkus = $hargaSaran - $hppPerUnit;
+            $labaPerBatch = $labaPerBungkus * $batchKuantitas;
+        } else {
+            $hargaSaran = 0.0;
+            $labaPerBungkus = 0.0;
+            $labaPerBatch = 0.0;
+        }
 
-        // Pembulatan ke kelipatan Rp 500 sesuai foto
-        $rawHargaSaran = (float) $simulasi['harga_jual_murni'];
-        $hargaSaran = ceil($rawHargaSaran / 500) * 500;
-        $labaPerBungkus = $hargaSaran - $hppPerUnit;
-        $labaPerBatch = $labaPerBungkus * $batchKuantitas;
-
-        // Harga Jual Sekarang (Aktif)
-        $hargaSekarang = 22000.0;
-        $marginSekarang = $hargaSekarang > 0 ? round((($hargaSekarang - $hppPerUnit) / $hargaSekarang) * 100) : 31;
+        // Harga Jual Sekarang (Aktif dari Master Produk terkait jika ada)
+        $hargaSekarang = (float) ($activeBom?->produk?->harga_jual ?? 0.0);
+        $marginSekarang = ($hargaSekarang > 0 && $hppPerUnit > 0)
+            ? round((($hargaSekarang - $hppPerUnit) / $hargaSekarang) * 100)
+            : 0;
 
         return view('transaksi.biaya_produksi', compact(
             'boms',
             'produks',
             'activeBom',
             'batchKuantitas',
+            'satuanOutput',
             'namaProduk',
             'bahanItems',
             'subtotalBahan',
