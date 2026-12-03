@@ -168,5 +168,54 @@
         </div>
     </div>
 
+    <!-- BTKL & BOP Terkait BOM Ini -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center">
+                    <i class="fa-solid fa-user-gear text-purple-600 mr-2"></i>
+                    BTKL Terhubung ({{ $bom->btklItems->count() }})
+                </h3>
+                <a href="{{ route('master.btkl.create', ['bom_id' => $bom->id]) }}" class="text-xs font-semibold text-purple-700 hover:text-purple-800">
+                    + Tambah BTKL
+                </a>
+            </div>
+            @forelse($bom->btklItems as $btkl)
+                <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-purple-50/50 border border-purple-100">
+                    <div>
+                        <p class="font-semibold text-slate-800">{{ $btkl->pekerja }}</p>
+                        <p class="text-[11px] text-slate-500">{{ (float) ($btkl->jam_kerja ?: 1) }} jam &times; Rp {{ number_format($btkl->tarif_per_jam, 0, ',', '.') }}</p>
+                    </div>
+                    <span class="font-mono font-bold text-purple-800">Rp {{ number_format((float) $btkl->total_btkl, 0, ',', '.') }}</span>
+                </div>
+            @empty
+                <p class="text-xs text-slate-400 italic py-2">Belum ada data BTKL yang terhubung ke BOM ini.</p>
+            @endforelse
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center">
+                    <i class="fa-solid fa-bolt text-rose-600 mr-2"></i>
+                    BOP Terhubung ({{ $bom->bopItems->count() }})
+                </h3>
+                <a href="{{ route('master.bop.create', ['bom_id' => $bom->id]) }}" class="text-xs font-semibold text-rose-700 hover:text-rose-800">
+                    + Tambah BOP
+                </a>
+            </div>
+            @forelse($bom->bopItems as $bop)
+                <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-rose-50/50 border border-rose-100">
+                    <div>
+                        <p class="font-semibold text-slate-800">{{ $bop->komponen_biaya }}</p>
+                        <p class="text-[11px] text-slate-500">{{ ucfirst($bop->jenis_biaya ?? 'variabel') }}</p>
+                    </div>
+                    <span class="font-mono font-bold text-rose-800">Rp {{ number_format((float) $bop->total_biaya, 0, ',', '.') }}</span>
+                </div>
+            @empty
+                <p class="text-xs text-slate-400 italic py-2">Belum ada data BOP yang terhubung ke BOM ini.</p>
+            @endforelse
+        </div>
+    </div>
+
 </div>
 @endsection

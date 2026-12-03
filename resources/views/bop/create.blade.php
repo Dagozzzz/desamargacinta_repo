@@ -93,6 +93,16 @@
     <!-- ==================== FORM INPUT ==================== -->
     <form action="{{ route('master.bop.store') }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
         @csrf
+        @if(request('redirect_to'))
+            <input type="hidden" name="redirect_to" value="{{ request('redirect_to') }}">
+        @endif
+
+        @include('partials.bom-selector', [
+            'boms' => $boms,
+            'selectedBomId' => old('bill_of_material_id', $selectedBomId ?? ''),
+            'accent' => 'rose',
+            'targetType' => 'bop',
+        ])
 
         <div class="space-y-4">
             <div>
@@ -104,26 +114,38 @@
                        id="komponen_biaya" 
                        value="{{ old('komponen_biaya') }}" 
                        required 
-                       placeholder="Contoh: Tagihan Listrik Pabrik, Pemeliharaan Mesin" 
+                       placeholder="Contoh: Tagihan Listrik Pabrik, Gas LPG, Kemasan" 
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
             </div>
 
-            <div>
-                <label for="total_biaya" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Total Estimasi Biaya (Rp) <span class="text-rose-500">*</span>
-                </label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
-                        Rp
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="jenis_biaya" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Jenis Biaya Overhead
+                    </label>
+                    <select name="jenis_biaya" id="jenis_biaya" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
+                        <option value="variabel" {{ old('jenis_biaya', 'variabel') === 'variabel' ? 'selected' : '' }}>Biaya Variabel (per Batch / Produksi)</option>
+                        <option value="tetap" {{ old('jenis_biaya') === 'tetap' ? 'selected' : '' }}>Biaya Tetap (Penyusutan / Sewa)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="total_biaya" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Total Estimasi Biaya (Rp) <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
+                            Rp
+                        </div>
+                        <input type="number" 
+                               step="0.01" 
+                               min="1" 
+                               name="total_biaya" 
+                               id="total_biaya" 
+                               value="{{ old('total_biaya', '') }}" 
+                               required 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
                     </div>
-                    <input type="number" 
-                           step="0.01" 
-                           min="1" 
-                           name="total_biaya" 
-                           id="total_biaya" 
-                           value="{{ old('total_biaya', '') }}" 
-                           required 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
                 </div>
             </div>
         </div>

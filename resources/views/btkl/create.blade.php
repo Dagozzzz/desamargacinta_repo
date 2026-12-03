@@ -93,6 +93,16 @@
     <!-- ==================== FORM INPUT ==================== -->
     <form action="{{ route('master.btkl.store') }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
         @csrf
+        @if(request('redirect_to'))
+            <input type="hidden" name="redirect_to" value="{{ request('redirect_to') }}">
+        @endif
+
+        @include('partials.bom-selector', [
+            'boms' => $boms,
+            'selectedBomId' => old('bill_of_material_id', $selectedBomId ?? ''),
+            'accent' => 'purple',
+            'targetType' => 'btkl',
+        ])
 
         <div class="space-y-4">
             <div>
@@ -104,27 +114,50 @@
                        id="pekerja" 
                        value="{{ old('pekerja') }}" 
                        required 
-                       placeholder="Contoh: Pengolah Jus, Pengolah Kerupuk dan kripik" 
+                       placeholder="Contoh: Pengolah Coconut Oil, Packing Produk" 
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
             </div>
 
-            <div>
-                <label for="tarif_per_jam" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Tarif Upah Per Jam Kerja (Rp) <span class="text-rose-500">*</span>
-                </label>
-                <div class="relative">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
-                        Rp
-                    </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="jam_kerja" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Alokasi Jam Kerja (Jam) <span class="text-rose-500">*</span>
+                    </label>
                     <input type="number" 
-                           step="0.01" 
-                           min="1" 
-                           name="tarif_per_jam" 
-                           id="tarif_per_jam" 
-                           value="{{ old('tarif_per_jam', '') }}" 
+                           step="any" 
+                           min="0.01" 
+                           name="jam_kerja" 
+                           id="jam_kerja" 
+                           value="{{ old('jam_kerja', 1) }}" 
+                           oninput="hitungEstimasiBtkl()"
                            required 
-                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
                 </div>
+
+                <div>
+                    <label for="tarif_per_jam" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Tarif Upah Per Jam Kerja (Rp) <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
+                            Rp
+                        </div>
+                        <input type="number" 
+                               step="any" 
+                               min="1" 
+                               name="tarif_per_jam" 
+                               id="tarif_per_jam" 
+                               value="{{ old('tarif_per_jam', '') }}" 
+                               oninput="hitungEstimasiBtkl()"
+                               required 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-between">
+                <span class="text-xs font-semibold text-purple-800">Total BTKL Per Batch BOM (Jam &times; Tarif):</span>
+                <span id="total_btkl_preview" class="text-base font-extrabold font-mono text-purple-900">Rp 0</span>
             </div>
         </div>
 
@@ -143,9 +176,20 @@
 
 @push('scripts')
 <script>
+    function hitungEstimasiBtkl() {
+        const jam = parseFloat(document.getElementById('jam_kerja')?.value) || 0;
+        const tarif = parseFloat(document.getElementById('tarif_per_jam')?.value) || 0;
+        const total = jam * tarif;
+        const preview = document.getElementById('total_btkl_preview');
+        if (preview) {
+            preview.textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+    }
+
     function setPresetBTK(pekerja, tarif) {
         document.getElementById('pekerja').value = pekerja;
         document.getElementById('tarif_per_jam').value = tarif;
+        hitungEstimasiBtkl();
     }
 
     let recognitionBTK = null;
@@ -197,6 +241,11 @@
 
     function parseBTKVoice(text) {
         const lower = text.toLowerCase();
+        const jamMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*jam\b/i);
+        if (jamMatch) {
+            document.getElementById('jam_kerja').value = jamMatch[1].replace(',', '.');
+        }
+
         const tarifMatch = lower.match(/(?:tarif|upah|harga|rp|sebesar)\s*(\d+(?:[\.,]\d+)?)/i) || lower.match(/\b(\d{4,})\b/);
         if (tarifMatch) {
             document.getElementById('tarif_per_jam').value = tarifMatch[1].replace(/[\.,]/g, '');
@@ -204,6 +253,7 @@
 
         let cleanedName = lower
             .replace(/(?:tarif|upah|harga|rp|sebesar)\s*\d+/gi, '')
+            .replace(/\d+(?:[\.,]\d+)?\s*jam\b/gi, '')
             .replace(/\bper\s*jam\b/gi, '')
             .trim();
 
@@ -211,7 +261,10 @@
             const formatted = cleanedName.replace(/\b\w/g, c => c.toUpperCase());
             document.getElementById('pekerja').value = formatted;
         }
+        hitungEstimasiBtkl();
     }
+
+    document.addEventListener('DOMContentLoaded', hitungEstimasiBtkl);
 </script>
 @endpush
 @endsection

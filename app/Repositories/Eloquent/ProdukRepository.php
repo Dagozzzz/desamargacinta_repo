@@ -72,10 +72,13 @@ class ProdukRepository implements ProdukRepositoryInterface
         $item = $this->findById($id);
         $jumlah = (int) ($data['jumlah_produk'] ?? $data['stok'] ?? $item->jumlah_produk);
         $item->update([
-            'id_bom'        => $data['id_bom'] ?? $item->id_bom,
+            'id_bom'        => array_key_exists('id_bom', $data) ? $data['id_bom'] : $item->id_bom,
             'nama_produk'   => $data['nama_produk'],
+            'kategori'      => $data['kategori'] ?? $item->kategori ?? 'pangan',
+            'harga_jual'    => array_key_exists('harga_jual', $data) ? (float) ($data['harga_jual'] ?? 0) : $item->harga_jual,
             'stok'          => $jumlah,
             'jumlah_produk' => $jumlah,
+            'satuan'        => $data['satuan'] ?? $item->satuan ?? 'unit',
         ]);
         return $item;
     }

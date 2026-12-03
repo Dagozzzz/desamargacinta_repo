@@ -324,7 +324,7 @@
                 </td>
             <td class="py-3 px-3 text-right">
                 <input type="number" 
-                       step="0.01" 
+                       step="1" 
                        min="0" 
                        name="components[${idx}][harga_satuan]" 
                        id="harga_${idx}" 

@@ -49,6 +49,22 @@ class BillOfMaterial extends Model
     }
 
     /**
+     * Relasi ke Master BTKL terkait BOM ini
+     */
+    public function btklItems(): HasMany
+    {
+        return $this->hasMany(BiayaTenagaKerja::class, 'bill_of_material_id', 'id');
+    }
+
+    /**
+     * Relasi ke Master BOP terkait BOM ini
+     */
+    public function bopItems(): HasMany
+    {
+        return $this->hasMany(BiayaOverheadPabrik::class, 'bill_of_material_id', 'id');
+    }
+
+    /**
      * Total biaya seluruh komponen dalam BOM ini
      */
     public function getTotalBiayaAttribute(): float

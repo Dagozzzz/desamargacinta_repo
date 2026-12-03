@@ -43,7 +43,7 @@
                     <tr>
                         <th class="py-4 px-4 text-center w-24">ID Produk</th>
                         <th class="py-4 px-4">Nama Produk Jadi</th>
-                        <!-- <th class="py-4 px-4">Formula BOM Terkait</th> -->
+                        <th class="py-4 px-4 text-right">Harga Jual / Unit</th>
                         <th class="py-4 px-4 text-center">Jumlah Stok Fisik</th>
                         <th class="py-4 px-4 text-center w-36">Aksi</th>
                     </tr>
@@ -57,31 +57,28 @@
                             <td class="py-3.5 px-4 font-semibold text-slate-900">
                                 <i class="fa-solid fa-box text-blue-500 mr-2"></i>
                                 {{ $item->nama_produk }}
-                            </td>
-                            <!-- <td class="py-3.5 px-4">
-                                @if($item->bom)
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                        <i class="fa-solid fa-sitemap mr-1.5 text-[10px]"></i> {{ $item->bom->nama_item }}
-                                    </span>
-                                @else
-                                    <span class="text-xs text-slate-400 italic">BOM belum ditentukan</span>
+                                @if($item->satuan)
+                                    <span class="text-[11px] font-normal text-slate-400 ml-1">({{ $item->satuan }})</span>
                                 @endif
-                            </td> -->
+                            </td>
+                            <td class="py-3.5 px-4 text-right font-mono font-bold text-emerald-700">
+                                Rp {{ number_format((float) ($item->harga_jual ?? 0), 0, ',', '.') }}
+                            </td>
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
-                                {{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} Unit
+                                {{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} {{ $item->satuan ?? 'Unit' }}
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">
-                                    <a href="{{ route('master.produk.show', $item->id_produk) }}" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center transition">
+                                    <a href="{{ route('master.produk.show', $item->id_produk) }}" title="Detail Produk" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center transition">
                                         <i class="fa-regular fa-eye text-xs"></i>
                                     </a>
-                                    <!-- <a href="{{ route('master.produk.edit', $item->id_produk) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
+                                    <a href="{{ route('master.produk.edit', $item->id_produk) }}" title="Edit Produk" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
                                         <i class="fa-solid fa-pencil text-xs"></i>
-                                    </a> -->
+                                    </a>
                                     <form action="{{ route('master.produk.destroy', $item->id_produk) }}" method="POST" onsubmit="return confirm('Hapus produk ini?');" class="inline-block">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition">
+                                        <button type="submit" title="Hapus Produk" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition">
                                             <i class="fa-regular fa-trash-can text-xs"></i>
                                         </button>
                                     </form>
