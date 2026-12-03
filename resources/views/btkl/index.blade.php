@@ -49,9 +49,10 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($btkList as $item)
+                        @php $btklId = $item->id_btkl ?? $item->id_btk; @endphp
                         <tr class="hover:bg-slate-50/60 transition">
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-700">
-                                #{{ $item->id_btk }}
+                                #{{ $btklId }}
                             </td>
                             <td class="py-3.5 px-4 font-semibold text-slate-900">
                                 <i class="fa-solid fa-user-gear text-purple-500 mr-2"></i>
@@ -62,10 +63,10 @@
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">
-                                    <a href="{{ route('master.btkl.edit', $item->id_btk) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
+                                    <a href="{{ route('master.btkl.edit', $btklId) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
                                         <i class="fa-solid fa-pencil text-xs"></i>
                                     </a>
-                                    <form action="{{ route('master.btkl.destroy', $item->id_btk) }}" method="POST" onsubmit="return confirm('Hapus data tenaga kerja ini?');" class="inline-block">
+                                    <form action="{{ route('master.btkl.destroy', $btklId) }}" method="POST" onsubmit="return confirm('Hapus data tenaga kerja ini?');" class="inline-block">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition">

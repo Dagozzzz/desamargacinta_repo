@@ -21,10 +21,13 @@ class BiayaTenagaKerjaRepository implements BiayaTenagaKerjaRepositoryInterface
         $query = $this->model->newQuery();
 
         if (!empty($search)) {
-            $query->where('pekerja', 'like', "%{$search}%");
+            $query->where(function ($q) use ($search) {
+                $q->where('pekerja', 'like', "%{$search}%")
+                  ->orWhere('peran_pekerja', 'like', "%{$search}%");
+            });
         }
 
-        return $query->orderBy('id_btk', 'desc')->paginate($perPage)->withQueryString();
+        return $query->orderBy('id_btkl', 'desc')->paginate($perPage)->withQueryString();
     }
 
     public function getAll(): Collection
@@ -34,23 +37,36 @@ class BiayaTenagaKerjaRepository implements BiayaTenagaKerjaRepositoryInterface
 
     public function findById(int $id): ?BiayaTenagaKerja
     {
-        return $this->model->findOrFail($id);
+        return $this->model->where('id_btkl', $id)->orWhere('id_btk', $id)->firstOrFail();
     }
 
     public function create(array $data): BiayaTenagaKerja
     {
-        return $this->model->create([
+        $tarif = (float) $data['tarif_per_jam'];
+        $item = $this->model->create([
             'pekerja'       => $data['pekerja'],
-            'tarif_per_jam' => $data['tarif_per_jam'],
+            'peran_pekerja' => $data['pekerja'],
+            'jam_kerja'     => 1.00,
+            'tarif_per_jam' => $tarif,
+            'total_btkl'    => $tarif,
         ]);
+
+        // Sinkronkan id_btk dengan primary key auto-increment id_btkl
+        $item->id_btk = $item->id_btkl;
+        $item->save();
+
+        return $item;
     }
 
     public function update(int $id, array $data): BiayaTenagaKerja
     {
         $item = $this->findById($id);
+        $tarif = (float) $data['tarif_per_jam'];
         $item->update([
             'pekerja'       => $data['pekerja'],
-            'tarif_per_jam' => $data['tarif_per_jam'],
+            'peran_pekerja' => $data['pekerja'],
+            'tarif_per_jam' => $tarif,
+            'total_btkl'    => $tarif,
         ]);
         return $item;
     }

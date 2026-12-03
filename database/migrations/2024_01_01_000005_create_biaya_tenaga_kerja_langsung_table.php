@@ -8,13 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasTable('biaya_tenaga_kerja_langsung')) {
-            Schema::create('biaya_tenaga_kerja_langsung', function (Blueprint $table) {
-                $table->integer('id_btk', true); // AUTO_INCREMENT
-                $table->string('pekerja', 100);
-                $table->decimal('tarif_per_jam', 15, 2);
-            });
-        }
+        // Dinonaktifkan agar tidak bentrok dengan 2026_01_01_000011_create_biaya_tenaga_kerja_langsung_table.
     }
 
     public function down(): void

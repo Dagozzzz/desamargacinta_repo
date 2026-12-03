@@ -16,14 +16,25 @@ class Produk extends Model
     public $timestamps = false;
 
     protected $fillable = [
+        'id_umkm',
         'id_bom',
         'nama_produk',
+        'kategori',
+        'harga_jual',
+        'stok',
         'jumlah_produk',
+        'satuan',
+        'gambar_url',
+        'status_aktif',
     ];
 
     protected $casts = [
+        'id_umkm'       => 'integer',
         'id_bom'        => 'integer',
+        'harga_jual'    => 'decimal:2',
+        'stok'          => 'decimal:2',
         'jumlah_produk' => 'integer',
+        'status_aktif'  => 'boolean',
     ];
 
     /**

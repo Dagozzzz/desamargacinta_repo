@@ -29,6 +29,31 @@ class Umkm extends Model
         'status_aktif' => 'boolean',
     ];
 
+    /**
+     * Pastikan selalu tersedia minimal 1 record UMKM default agar foreign key id_umkm aman
+     * meskipun database baru saja dijalankan migrate:fresh tanpa seeder.
+     */
+    public static function defaultId(): int
+    {
+        $existing = static::query()->orderBy('id_umkm')->first();
+        if ($existing) {
+            return (int) $existing->id_umkm;
+        }
+
+        $umkm = static::firstOrCreate(
+            ['id_umkm' => 1],
+            [
+                'nama_umkm'    => 'UMKM Desa Margacinta',
+                'nama_pemilik' => 'Bu Ani',
+                'no_telepon'   => '081234567890',
+                'alamat'       => 'Desa Margacinta',
+                'status_aktif' => true,
+            ]
+        );
+
+        return (int) $umkm->id_umkm;
+    }
+
     public function users(): HasMany
     {
         return $this->hasMany(User::class, 'id_umkm', 'id_umkm');

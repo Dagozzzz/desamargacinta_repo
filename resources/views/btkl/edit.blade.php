@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Tenaga Kerja - #' . $item->id_btk)
+@php $btklId = $item->id_btkl ?? $item->id_btk; @endphp
+
+@section('title', 'Edit Tenaga Kerja - #' . $btklId)
 @section('page_title', 'Master Data / 4. Biaya Tenaga Kerja Langsung (BTKL) / Edit')
 
 @section('content')
@@ -13,11 +15,11 @@
     </div>
 
     <div>
-        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Edit Tarif Tenaga Kerja #{{ $item->id_btk }}</h1>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Edit Tarif Tenaga Kerja #{{ $btklId }}</h1>
         <p class="text-sm text-slate-500 mt-1">Perbarui nama posisi pekerjaan atau tarif upah per jam kerja.</p>
     </div>
 
-    <form action="{{ route('master.btkl.update', $item->id_btk) }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+    <form action="{{ route('master.btkl.update', $btklId) }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
         @csrf
         @method('PUT')
 

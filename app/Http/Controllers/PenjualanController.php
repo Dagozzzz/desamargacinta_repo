@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSaleRequest;
 use App\Models\Penjualan;
+use App\Models\Umkm;
 use App\Models\User;
 use App\Services\SalesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class PenjualanController extends Controller
 {
@@ -71,10 +73,24 @@ class PenjualanController extends Controller
      */
     public function checkout(StoreSaleRequest $request): JsonResponse
     {
+        $idUmkm = Umkm::defaultId();
         $user = Auth::user() ?? User::first();
+        if (!$user) {
+            $user = User::firstOrCreate(
+                ['email' => 'bu_ani@gmail.com'],
+                [
+                    'id_umkm'       => $idUmkm,
+                    'username'      => 'bu_ani@gmail.com',
+                    'password_hash' => Hash::make('password123'),
+                    'nama_lengkap'  => 'Bu Ani (Pemilik Usaha)',
+                    'role'          => 'pemilik',
+                ]
+            );
+        }
+
         $payload = $request->validated();
-        $payload['id_umkm'] = $user->id_umkm ?? 1;
-        $payload['id_user'] = $user->id_user ?? 1;
+        $payload['id_umkm'] = $user->id_umkm ?? $idUmkm;
+        $payload['id_user'] = $user->id_user;
 
         $sale = $this->salesService->createSale($payload);
 

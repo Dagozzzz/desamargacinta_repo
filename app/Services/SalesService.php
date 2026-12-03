@@ -100,8 +100,11 @@ class SalesService
 
                 $qty = Rupiah::parse($item['jumlah_produk'] ?? 1);
                 // Snapshot harga: gunakan harga saat kasir memilih jika offline (ERR-OFF-05) atau harga terkini
-                $hargaSatuan = isset($item['harga_satuan']) ? Rupiah::parse($item['harga_satuan']) : (string) $produk->harga_jual;
-                $hppSatuan = (string) $produk->hpp_terakhir; // A-10 snapshot
+                $hargaSatuan = isset($item['harga_satuan']) ? Rupiah::parse($item['harga_satuan']) : Rupiah::parse($produk->harga_jual ?? 0);
+                $rawHpp = $produk->hpp_terakhir
+                    ?? \App\Models\BiayaProduksi::where('id_produk', $produk->id_produk)->orderByDesc('id_biaya_produksi')->value('hpp_per_unit')
+                    ?? 0;
+                $hppSatuan = Rupiah::parse($rawHpp); // A-10 snapshot
 
                 $subtotal = Rupiah::mul($qty, $hargaSatuan, 2);
                 $subtotalHpp = Rupiah::mul($qty, $hppSatuan, 2);

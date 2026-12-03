@@ -41,8 +41,8 @@
                 <select name="id_bom" id="id_bom" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
                     <option value="">-- Pilih Formula BOM (Opsional) --</option>
                     @foreach($daftarBom as $b)
-                        <option value="{{ $b->id_bom }}" {{ old('id_bom', $item->id_bom) == $b->id_bom ? 'selected' : '' }}>
-                            #{{ $b->id_bom }} - {{ $b->nama_item }} ({{ $b->kuantitas }} {{ $b->satuan }})
+                        <option value="{{ $b->id }}" {{ old('id_bom', $item->id_bom) == $b->id ? 'selected' : '' }}>
+                            #{{ $b->id }} - {{ $b->nama_bom }} ({{ $b->kuantitas }} {{ $b->satuan }})
                         </option>
                     @endforeach
                 </select>

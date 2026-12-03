@@ -6,11 +6,13 @@
 @section('content')
 <div class="max-w-2xl mx-auto space-y-6">
 
+@php $btklId = $item->id_btkl ?? $item->id_btk; @endphp
+
     <div class="flex items-center justify-between">
         <a href="{{ route('master.btkl.index') }}" class="text-xs text-slate-500 hover:text-slate-800 flex items-center transition">
             <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Daftar BTKL
         </a>
-        <a href="{{ route('master.btkl.edit', $item->id_btk) }}" class="inline-flex items-center px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg transition">
+        <a href="{{ route('master.btkl.edit', $btklId) }}" class="inline-flex items-center px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg transition">
             <i class="fa-solid fa-pencil mr-1"></i> Edit
         </a>
     </div>
@@ -21,7 +23,7 @@
                 <i class="fa-solid fa-user-gear"></i>
             </div>
             <div>
-                <span class="text-xs font-mono font-bold text-slate-400">ID BTK #{{ $item->id_btk }}</span>
+                <span class="text-xs font-mono font-bold text-slate-400">ID BTK #{{ $btklId }}</span>
                 <h1 class="text-xl font-bold text-slate-900">{{ $item->pekerja }}</h1>
             </div>
         </div>

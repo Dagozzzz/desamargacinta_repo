@@ -8,14 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (!Schema::hasTable('produk')) {
-            Schema::create('produk', function (Blueprint $table) {
-                $table->integer('id_produk', true); // AUTO_INCREMENT
-                $table->integer('id_bom')->nullable()->index();
-                $table->string('nama_produk', 100);
-                $table->integer('jumlah_produk')->default(0);
-            });
-        }
+        // Dinonaktifkan agar tidak bentrok dengan 2026_01_01_000007_create_produk_table
+        // dan menjaga tipe primary key BIGINT UNSIGNED untuk relasi foreign key.
     }
 
     public function down(): void

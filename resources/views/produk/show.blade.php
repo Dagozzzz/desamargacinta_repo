@@ -30,7 +30,7 @@
             <div>
                 <span class="text-slate-400 block mb-0.5">Formula BOM Terkait:</span>
                 <span class="font-bold text-slate-800">
-                    {{ $item->bom ? $item->bom->nama_item : 'Belum dihubungkan' }}
+                    {{ $item->bom ? ($item->bom->nama_bom ?? $item->bom->nama_item ?? '-') : 'Belum dihubungkan' }}
                 </span>
             </div>
             <div>
