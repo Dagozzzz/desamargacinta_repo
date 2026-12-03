@@ -28,7 +28,7 @@ class StoreBillOfMaterialRequest extends FormRequest
             'components.*.id_bahan_baku'  => 'nullable|exists:bahan_baku,id_bahan_baku',
             'components.*.jumlah_kebutuhan'=> 'required|integer|min:1',
             'components.*.satuan'         => 'required|string|max:20',
-            'components.*.harga_satuan'   => 'required|numeric|min:0,01',
+            'components.*.harga_satuan'   => 'required|integer|min:1',
             'components.*.keterangan'     => 'nullable|string|max:255',
         ];
     }
