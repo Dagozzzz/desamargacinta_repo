@@ -68,7 +68,7 @@
                                 @endif
                             </td> -->
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
-                                {{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} Unit
+                                {{ number_format((float) ($item->stok > 0 ? $item->stok : ($item->jumlah_produk ?? 0))) }} Unit
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">

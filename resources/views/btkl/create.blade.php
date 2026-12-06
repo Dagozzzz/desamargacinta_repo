@@ -197,14 +197,31 @@
 
     function parseBTKVoice(text) {
         const lower = text.toLowerCase();
-        const tarifMatch = lower.match(/(?:tarif|upah|harga|rp|sebesar)\s*(\d+(?:[\.,]\d+)?)/i) || lower.match(/\b(\d{4,})\b/);
-        if (tarifMatch) {
-            document.getElementById('tarif_per_jam').value = tarifMatch[1].replace(/[\.,]/g, '');
+        let tarifValue = null;
+
+        // 1. Cek format "20 ribu" / "20 rb" / "20k"
+        const ribuMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*(?:ribu|rb|k)\b/i);
+        // 2. Cek format angka ribuan bertitik/koma atau >= 4 digit (misal: 20.000, 35000)
+        const numMatch = lower.match(/(?:tarif|upah|harga|rp|sebesar)?\s*(\d{1,3}(?:[\.,]\d{3})+|\d{4,})\b/i);
+
+        if (ribuMatch) {
+            tarifValue = Math.round(parseFloat(ribuMatch[1].replace(',', '.')) * 1000);
+        } else if (numMatch) {
+            tarifValue = parseInt(numMatch[1].replace(/[\.,]/g, ''), 10);
+        }
+
+        if (tarifValue !== null && !isNaN(tarifValue)) {
+            document.getElementById('tarif_per_jam').value = tarifValue;
         }
 
         let cleanedName = lower
-            .replace(/(?:tarif|upah|harga|rp|sebesar)\s*\d+/gi, '')
+            .replace(/(?:tarif|upah|harga|rp|sebesar)\s*\d+(?:[\.,]\d+)*(?:\s*(?:ribu|rb|k))?/gi, '')
+            .replace(/\b\d+(?:[\.,]\d+)*\s*(?:ribu|rb|k)\b/gi, '')
+            .replace(/\b\d{1,3}(?:[\.,]\d{3})+\b/gi, '')
+            .replace(/\b\d{4,}\b/gi, '')
             .replace(/\bper\s*jam\b/gi, '')
+            .replace(/[.,]+$/g, '')
+            .replace(/\s+/g, ' ')
             .trim();
 
         if (cleanedName.length > 2) {

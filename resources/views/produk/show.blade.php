@@ -10,9 +10,6 @@
         <a href="{{ route('master.produk.index') }}" class="text-xs text-slate-500 hover:text-slate-800 flex items-center transition">
             <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Daftar Produk
         </a>
-        <a href="{{ route('master.produk.edit', $item->id_produk) }}" class="inline-flex items-center px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg transition">
-            <i class="fa-solid fa-pencil mr-1"></i> Edit
-        </a>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
