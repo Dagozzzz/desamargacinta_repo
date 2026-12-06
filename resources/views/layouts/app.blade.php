@@ -174,10 +174,10 @@
                         <i class="fa-solid fa-book-journal-whills w-5 text-center mr-3 text-sm {{ request()->routeIs('akuntansi.jurnal.*') ? 'text-white' : 'text-purple-400' }}"></i>
                         <span class="flex-1">Jurnal & Buku Besar</span>
                     </a>
-                    <a href="/laporan" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
+                    <!-- <a href="/laporan" class="flex items-center px-3 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-colors">
                         <i class="fa-solid fa-chart-pie w-5 text-center mr-3 text-sm text-slate-500"></i>
                         <span class="flex-1">Laporan Keuangan</span>
-                    </a>
+                    </a> -->
                 </div>
             </div>
 
@@ -248,15 +248,23 @@
 
             <!-- Validation Errors -->
             @if($errors->any())
-                <div class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 shadow-sm">
-                    <div class="flex items-center mb-2 font-semibold text-sm text-amber-800">
-                        <i class="fa-solid fa-circle-exclamation mr-2"></i> Periksa kembali form input Anda:
+                <div class="mb-6 flex items-start gap-3 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 shadow-sm">
+                    <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-circle-exclamation"></i>
                     </div>
-                    <ul class="list-disc list-inside text-xs text-amber-700 space-y-1 ml-2">
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-sm text-rose-800">
+                            Terdapat kesalahan pada form input Anda:
+                        </div>
+                        <ul class="list-disc list-inside text-xs text-rose-700 space-y-1 mt-1.5">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-rose-400 hover:text-rose-700 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
                 </div>
             @endif
 

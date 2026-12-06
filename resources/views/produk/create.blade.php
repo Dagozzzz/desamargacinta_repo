@@ -30,8 +30,11 @@
                        id="nama_produk" 
                        value="{{ old('nama_produk') }}" 
                        required 
-                       placeholder="Contoh: Meja Kantor Eksekutif Kayu Jati" 
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                       placeholder="Contoh: Nasi Goreng" 
+                       class="w-full px-4 py-2.5 rounded-xl border {{ $errors->has('nama_produk') ? 'border-rose-400 bg-rose-50/40 focus:ring-rose-500' : 'border-slate-200 bg-slate-50/50 focus:ring-blue-500' }} text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 transition">
+                @error('nama_produk')
+                    <p class="mt-1.5 text-xs font-medium text-rose-600 flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> {{ $message }}</p>
+                @enderror
             </div>
 
             <!-- <div>
@@ -64,14 +67,17 @@
                         </div>
                         <input type="number" 
                                step="any" 
-                               min="0" 
+                               min="1" 
                                name="harga_jual" 
                                id="harga_jual" 
                                value="{{ old('harga_jual', '') }}" 
                                required 
                                placeholder="Contoh: 15000" 
-                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border {{ $errors->has('harga_jual') ? 'border-rose-400 bg-rose-50/40 focus:ring-rose-500' : 'border-slate-200 bg-slate-50/50 focus:ring-blue-500' }} text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 transition">
                     </div>
+                    @error('harga_jual')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600 flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> {{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -84,7 +90,10 @@
                            id="jumlah_produk" 
                            value="{{ old('jumlah_produk', '0') }}" 
                            required 
-                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                           class="w-full px-4 py-2.5 rounded-xl border {{ $errors->has('jumlah_produk') ? 'border-rose-400 bg-rose-50/40 focus:ring-rose-500' : 'border-slate-200 bg-slate-50/50 focus:ring-blue-500' }} text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 transition">
+                    @error('jumlah_produk')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600 flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> {{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 
@@ -105,7 +114,7 @@
 
                 <div>
                     <label for="kategori" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Kategori Kasir
+                        Kategori Produk
                     </label>
                     <select name="kategori" id="kategori" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
                         <option value="pangan" {{ old('kategori', 'pangan') === 'pangan' ? 'selected' : '' }}>Makanan & Minuman</option>
