@@ -13,7 +13,7 @@ class ProdukAndKasirIntegrationTest extends TestCase
 
     public function test_produk_jadi_supports_harga_jual_and_edit_flow(): void
     {
-        $namaAwal = 'Coconut Oil VCO ' . uniqid();
+        $namaAwal = 'VCO ' . substr(uniqid(), -6);
         $resCreate = $this->post(route('master.produk.store'), [
             'nama_produk'   => $namaAwal,
             'harga_jual'    => '25000',
@@ -40,7 +40,7 @@ class ProdukAndKasirIntegrationTest extends TestCase
              ->assertStatus(200)
              ->assertSee('Harga Jual Per Unit (Rp)');
 
-        $namaBaru = 'VCO Premium ' . uniqid();
+        $namaBaru = 'VCO Plus ' . substr(uniqid(), -6);
         $this->put(route('master.produk.update', $produk->id_produk), [
             'nama_produk'   => $namaBaru,
             'harga_jual'    => '30000',
@@ -56,9 +56,25 @@ class ProdukAndKasirIntegrationTest extends TestCase
         $this->assertEquals(12, (int) $produk->jumlah_produk);
     }
 
+    public function test_produk_validation_errors_match_actual_input(): void
+    {
+        $resZeroPrice = $this->from(route('master.produk.create'))->post(route('master.produk.store'), [
+            'nama_produk'   => 'Ab',
+            'harga_jual'    => '0',
+            'jumlah_produk' => '-2',
+        ]);
+
+        $resZeroPrice->assertRedirect(route('master.produk.create'));
+        $resZeroPrice->assertSessionHasErrors([
+            'nama_produk'   => 'Nama produk jadi minimal 3 karakter.',
+            'harga_jual'    => 'Harga jual per unit minimal Rp 1 (tidak boleh 0 atau negatif).',
+            'jumlah_produk' => 'Jumlah stok awal produk tidak boleh kurang dari 0.',
+        ]);
+    }
+
     public function test_kasir_uses_produk_jadi_price_and_decrements_stock_automatically(): void
     {
-        $nama = 'Keripik Honje ' . uniqid();
+        $nama = 'Keripik ' . substr(uniqid(), -6);
         $this->post(route('master.produk.store'), [
             'nama_produk'   => $nama,
             'harga_jual'    => '15000',
