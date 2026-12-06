@@ -15,7 +15,7 @@
 
     <div>
         <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Tambah Master Data Bill of Material (BOM)</h1>
-        <p class="text-sm text-slate-500 mt-1">Definisikan spesifikasi header produk dan daftar komponen bahan baku yang dibutuhkan secara dinamis.</p>
+        <p class="text-sm text-slate-500 mt-1">Buatkan BOM beserta komponen-komponen nya.</p>
     </div>
 
     <form action="{{ route('master.bill-of-material.store') }}" method="POST" class="space-y-6">
@@ -29,7 +29,7 @@
                 </div>
                 <div>
                     <h2 class="text-base font-bold text-slate-900">Header Bill of Material</h2>
-                    <p class="text-xs text-slate-500">Informasi utama formula BOM dan produk jadi terkait.</p>
+                    <p class="text-xs text-slate-500">Isi Form BOM.</p>
                 </div>
             </div>
 
@@ -47,7 +47,7 @@
                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-mono font-bold text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
                 </div>
 
-                <!-- Nama Formula BOM -->
+                <!-- Nama BOM -->
                 <div class="md:col-span-2">
                     <label for="nama_bom" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                         Nama Produk <span class="text-rose-500">*</span>
@@ -79,7 +79,7 @@
                 <!-- Kuantitas Output -->
                 <div>
                     <label for="kuantitas" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Kuantitas Standar Output <span class="text-rose-500">*</span>
+                        Kuantitas <span class="text-rose-500">*</span>
                     </label>
                     <input type="number" 
                            step="1" 
@@ -94,7 +94,7 @@
                 <!-- Satuan Output -->
                 <div>
                     <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Satuan Output <span class="text-rose-500">*</span>
+                        Satuan <span class="text-rose-500">*</span>
                     </label>
                     <select
                     name="satuan"
@@ -128,7 +128,7 @@
                     </div>
                     <div>
                         <h2 class="text-base font-bold text-slate-900">Rincian Komponen Bahan Baku (Detail BOM)</h2>
-                        <p class="text-xs text-slate-500">Kelola daftar kebutuhan komponen material secara dinamis.</p>
+                        <p class="text-xs text-slate-500">Daftar Komponen dari masing-masing BOM.</p>
                     </div>
                 </div>
 
@@ -145,7 +145,7 @@
                     <thead class="bg-slate-50 text-slate-500 uppercase font-semibold">
                         <tr>
                             <th class="py-3 px-3 w-10 text-center">#</th>
-                            <th class="py-3 px-3 min-w-[220px]">Bahan Baku / Komponen</th>
+                            <th class="py-3 px-3 min-w-[220px]">Komponen</th>
                             <th class="py-3 px-3 w-28 text-center">Kebutuhan</th>
                             <th class="py-3 px-3 w-24 text-center">Satuan</th>
                             <th class="py-3 px-3 w-36 text-right">Harga Satuan (Rp)</th>
@@ -210,7 +210,7 @@
                             </td>
                             <td class="py-3 px-3 text-right">
                                 <input type="number" 
-                                       step="0.01" 
+                                       step="1" 
                                        min="0" 
                                        name="components[0][harga_satuan]" 
                                        id="harga_0" 
