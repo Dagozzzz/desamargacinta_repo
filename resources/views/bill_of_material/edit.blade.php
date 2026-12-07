@@ -15,7 +15,7 @@
 
     <div>
         <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Edit Master Data Bill of Material (BOM)</h1>
-        <p class="text-sm text-slate-500 mt-1">Perbarui formula {{ $bom->kode_bom }} dan daftar kebutuhan bahan baku.</p>
+        <p class="text-sm text-slate-500 mt-1">Perbarui formula {{ $bom->kode_bom }} dan komponen.</p>
     </div>
 
     <form action="{{ route('master.bill-of-material.update', $bom->id) }}" method="POST" class="space-y-6">
@@ -51,7 +51,7 @@
                 <!-- Nama Formula BOM -->
                 <div class="md:col-span-2">
                     <label for="nama_bom" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Nama Formula BOM <span class="text-rose-500">*</span>
+                        Nama Produk <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" 
                            name="nama_bom" 
@@ -79,7 +79,7 @@
                 <!-- Kuantitas Output -->
                 <div>
                     <label for="kuantitas" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Kuantitas Standar Output <span class="text-rose-500">*</span>
+                        Kuantitas <span class="text-rose-500">*</span>
                     </label>
                     <input type="number" 
                            step="1" 
@@ -94,7 +94,7 @@
                 <!-- Satuan Output -->
                 <div>
                     <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Satuan Output <span class="text-rose-500">*</span>
+                        Satuan <span class="text-rose-500">*</span>
                     </label>
                      <select
                     name="satuan"
@@ -128,7 +128,7 @@
                     </div>
                     <div>
                         <h2 class="text-base font-bold text-slate-900">Rincian Komponen Bahan Baku (Detail BOM)</h2>
-                        <p class="text-xs text-slate-500">Daftar kebutuhan material per unit formula.</p>
+                        <p class="text-xs text-slate-500">Daftar komponen dari masing-masing BOM.</p>
                     </div>
                 </div>
 
@@ -145,7 +145,7 @@
                     <thead class="bg-slate-50 text-slate-500 uppercase font-semibold">
                         <tr>
                             <th class="py-3 px-3 w-10 text-center">#</th>
-                            <th class="py-3 px-3 min-w-[220px]">Bahan Baku / Komponen</th>
+                            <th class="py-3 px-3 min-w-[220px]">Komponen</th>
                             <th class="py-3 px-3 w-28 text-center">Kebutuhan</th>
                             <th class="py-3 px-3 w-24 text-center">Satuan</th>
                             <th class="py-3 px-3 w-36 text-right">Harga Satuan (Rp)</th>
@@ -194,17 +194,17 @@
                                         <option value="Pcs" {{ $detail->satuan == 'Pcs' ? 'selected' : '' }}>Pcs</option>
                                     </select>
                                 </td>
-                                <td class="py-3 px-3 text-right">
-                                    <input type="number" 
-                                           step="1" 
-                                           min="0" 
-                                           name="components[{{ $idx }}][harga_satuan]" 
-                                           id="harga_{{ $idx }}" 
-                                           value="0"  
-                                           oninput="hitungBaris({{ $idx }})" 
-                                           required 
-                                           class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-right text-xs font-mono focus:outline-none focus:ring-1 focus:ring-brand-500">
-                                </td>
+                               <td class="py-3 px-3 text-right">
+                                <input type="number" 
+                                       step="1" 
+                                       min="0" 
+                                       name="components[0][harga_satuan]" 
+                                       id="harga_0" 
+                                       value="0" 
+                                       oninput="hitungBaris(0)" 
+                                       required 
+                                       class="w-full px-2 py-1.5 rounded-lg border border-slate-200 text-right text-xs font-mono focus:outline-none focus:ring-1 focus:ring-brand-500">
+                            </td>
                                 <td class="py-3 px-3 text-right font-mono font-bold text-emerald-700 subtotal-display" id="subtotal_{{ $idx }}">
                                     Rp {{ number_format($detail->subtotal_biaya, 0, ',', '.') }}
                                 </td>

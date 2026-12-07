@@ -10,7 +10,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Master Data Bill of Material (BOM)</h1>
-            <p class="text-sm text-slate-500 mt-1">Daftar formula kebutuhan bahan baku manufaktur per unit produk.</p>
+            <p class="text-sm text-slate-500 mt-1">Daftar BOM beserta komponennya.</p>
         </div>
         <a href="{{ route('master.bill-of-material.create') }}" class="inline-flex items-center px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
             <i class="fa-solid fa-plus mr-2 text-xs"></i> Tambah Master BOM
@@ -27,7 +27,7 @@
                 <input type="text" 
                        name="search" 
                        value="{{ $search }}" 
-                       placeholder="Cari berdasarkan kode BOM, nama formula, produk jadi, atau bahan baku..." 
+                       placeholder="Cari berdasarkan kode BOM dan Nama Produk..." 
                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition">
             </div>
             <div class="flex items-center space-x-2">
@@ -50,9 +50,9 @@
                 <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                     <tr>
                         <th class="py-4 px-4 text-center w-28">Kode BOM</th>
-                        <th class="py-4 px-4">Nama Formula BOM</th>
+                        <th class="py-4 px-4">Nama Produk</th>
                         <!-- <th class="py-4 px-4">Produk Jadi</th> -->
-                        <th class="py-4 px-4 text-center">Kuantitas Output</th>
+                        <th class="py-4 px-4 text-center">Kuantitas</th>
                         <th class="py-4 px-4 text-center">Komponen</th>
                         <!-- <th class="py-4 px-4 text-right">Total Biaya Bahan</th> -->
                         <th class="py-4 px-4 text-center">Status</th>
