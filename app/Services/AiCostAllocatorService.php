@@ -31,6 +31,73 @@ class AiCostAllocatorService
         $namaProduk = $produk ? $produk->nama_produk : ($bom ? $bom->nama_bom : 'Produk Olahan');
         $kategori = (stripos($namaProduk, 'kerupuk') !== false || stripos($namaProduk, 'kripik') !== false || stripos($namaProduk, 'abon') !== false || stripos($namaProduk, 'nugget') !== false) ? 'pangan' : 'manufaktur';
 
+        // Prioritaskan data aktual BTKL dan BOP yang tertaut ke BOM terkait agar tidak ada data acak
+        if ($bom) {
+            $btklMasterItems = BiayaTenagaKerja::where('bill_of_material_id', $bom->id)->get();
+            $bopMasterItems = BiayaOverheadPabrik::where('bill_of_material_id', $bom->id)->get();
+
+            if ($btklMasterItems->isNotEmpty() || $bopMasterItems->isNotEmpty()) {
+                $btklItems = [];
+                $totalBtkl = 0.0;
+                $totalJam = 0.0;
+
+                foreach ($btklMasterItems as $row) {
+                    $jam = (float) ($row->jam_kerja ?: 1.0);
+                    $tarif = (float) $row->tarif_per_jam;
+                    $sub = (float) $row->total_btkl;
+                    if ($sub <= 0) {
+                        $sub = $jam * $tarif;
+                    }
+                    $totalJam += $jam;
+                    $totalBtkl += $sub;
+
+                    $btklItems[] = [
+                        'id_btkl'       => $row->id_btkl ?? $row->id_btk,
+                        'pekerja'       => $row->pekerja,
+                        'jam_kerja'     => $jam,
+                        'tarif_per_jam' => $tarif,
+                        'total_btkl'    => $sub,
+                        'formula_teks'  => rtrim(rtrim(number_format($jam, 2, ',', '.'), '0'), ',') . ' jam x Rp ' . number_format($tarif, 0, ',', '.'),
+                    ];
+                }
+
+                $bopItems = [];
+                $totalBop = 0.0;
+                foreach ($bopMasterItems as $row) {
+                    $biaya = (float) $row->total_biaya;
+                    $totalBop += $biaya;
+                    $bopItems[] = [
+                        'id_bop'         => $row->id_bop,
+                        'komponen_biaya' => $row->komponen_biaya,
+                        'dasar_alokasi'  => 'Master BOP (' . ucfirst($row->jenis_biaya ?? 'variabel') . ')',
+                        'satuan_alokasi' => $bom->kode_bom,
+                        'biaya'          => $biaya,
+                    ];
+                }
+
+                $firstBtkl = $btklItems[0] ?? null;
+                return [
+                    'sumber' => "Master BTKL & BOP Terkait BOM ({$bom->kode_bom})",
+                    'is_from_master' => true,
+                    'analisis' => "Perhitungan biaya menggunakan data aktual Master BTKL (" . count($btklItems) . " item) dan Master BOP (" . count($bopItems) . " item) yang terhubung langsung ke BOM {$bom->kode_bom} ({$bom->nama_bom}).",
+                    'btkl' => [
+                        'items'          => $btklItems,
+                        'pekerja'        => $firstBtkl['pekerja'] ?? 'Belum ada BTKL',
+                        'jumlah_pekerja' => count($btklItems),
+                        'jam_kerja'      => $totalJam,
+                        'tarif_per_jam'  => $firstBtkl['tarif_per_jam'] ?? 0,
+                        'total_btkl'     => $totalBtkl,
+                        'formula_teks'   => $firstBtkl['formula_teks'] ?? '-',
+                    ],
+                    'bop' => [
+                        'items'     => $bopItems,
+                        'total_bop' => $totalBop,
+                    ],
+                    'total_alokasi_overhead_labor' => $totalBtkl + $totalBop,
+                ];
+            }
+        }
+
         // Hitung total bahan baku dari detail BOM jika ada
         $totalBbb = 0.0;
         $bahanList = [];

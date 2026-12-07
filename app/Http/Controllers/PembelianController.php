@@ -6,6 +6,7 @@ use App\Models\Coa;
 use App\Models\DetailPembelian;
 use App\Models\JurnalUmum;
 use App\Models\Pembelian;
+use App\Models\Umkm;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -68,11 +69,12 @@ class PembelianController extends Controller
         ]);
 
         $pembelian = DB::transaction(function () use ($validated) {
+            $idUmkm = Umkm::defaultId();
             $nomorPembelian = $this->generateNomorPembelian();
             $totalBiaya = collect($validated['items'])->sum(fn ($item) => (float) $item['total_harga']);
 
             $pembelian = Pembelian::create([
-                'id_umkm'         => 1,
+                'id_umkm'         => $idUmkm,
                 'id_supplier'     => null, // Beli langsung di pasar tanpa supplier
                 'nomor_pembelian' => $nomorPembelian,
                 'tanggal'         => $validated['tanggal'],
@@ -102,7 +104,7 @@ class PembelianController extends Controller
                 Coa::firstOrCreate(['kode_akun' => '1101'], ['nama_akun' => 'Kas Toko / Tunai', 'jenis_akun' => 'Aset']);
 
                 JurnalUmum::create([
-                    'id_umkm'     => 1,
+                    'id_umkm'     => $idUmkm,
                     'tanggal'     => $validated['tanggal'],
                     'nomor_bukti' => $nomorPembelian,
                     'kode_akun'   => '1105',
@@ -112,7 +114,7 @@ class PembelianController extends Controller
                 ]);
 
                 JurnalUmum::create([
-                    'id_umkm'     => 1,
+                    'id_umkm'     => $idUmkm,
                     'tanggal'     => $validated['tanggal'],
                     'nomor_bukti' => $nomorPembelian,
                     'kode_akun'   => '1101',

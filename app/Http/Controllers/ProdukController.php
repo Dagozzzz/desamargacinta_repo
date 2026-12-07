@@ -54,7 +54,7 @@ class ProdukController extends Controller
         $item = $this->repo->findById($id);
 
         // Mengambil data BOM untuk dropdown edit
-        $daftarBom = BillOfMaterial::orderBy('nama_item', 'asc')->get();
+        $daftarBom = BillOfMaterial::orderBy('nama_bom', 'asc')->get();
 
         return view('produk.edit', compact('item', 'daftarBom'));
     }

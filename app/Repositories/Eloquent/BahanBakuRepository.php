@@ -4,6 +4,7 @@ namespace App\Repositories\Eloquent;
 
 use App\Models\BahanBaku;
 use App\Models\DetailBom;
+use App\Models\Umkm;
 use App\Repositories\Contracts\BahanBakuRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
@@ -59,7 +60,7 @@ class BahanBakuRepository implements BahanBakuRepositoryInterface
             }
 
             return $this->model->create([
-                'id_umkm'         => 1,
+                'id_umkm'         => Umkm::defaultId(),
                 'kode_bahan'      => 'BB-' . strtoupper(substr(uniqid(), -6)),
                 'id_detail_bom'   => $idDetailBom,
                 'nama_bahan_baku' => $data['nama_bahan_baku'],

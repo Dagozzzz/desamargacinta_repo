@@ -10,7 +10,7 @@
         <a href="{{ route('transaksi.penjualan.index') }}" class="inline-flex items-center text-sm font-medium text-slate-600 hover:text-slate-900">
             <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Riwayat Penjualan
         </a>
-        <span class="px-3 py-1 rounded-full text-xs font-bold {{ $penjualan->status === 'selesai' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
+        <span class="px-3 py-1 rounded-full text-xs font-bold {{ in_array($penjualan->status, ['selesai', 'lunas']) ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
             {{ strtoupper($penjualan->status) }}
         </span>
     </div>
@@ -46,7 +46,7 @@
                                     <td class="py-3 px-4 font-semibold text-slate-800">
                                         {{ $detail->produk->nama_produk ?? 'Produk #' . $detail->id_produk }}
                                     </td>
-                                    <td class="py-3 px-4 text-center font-mono">{{ (int) $detail->jumlah }}</td>
+                                    <td class="py-3 px-4 text-center font-mono">{{ (int) ($detail->jumlah_produk ?? $detail->jumlah ?? 0) }}</td>
                                     <td class="py-3 px-4 text-right font-mono">Rp {{ number_format((float) $detail->harga_satuan, 0, ',', '.') }}</td>
                                     <td class="py-3 px-4 text-right font-mono font-bold text-slate-900">Rp {{ number_format((float) $detail->subtotal, 0, ',', '.') }}</td>
                                 </tr>

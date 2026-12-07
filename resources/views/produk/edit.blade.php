@@ -34,31 +34,75 @@
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
             </div>
 
-            <div>
+            <!-- <div>
                 <label for="id_bom" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                     Formula BOM Terkait
                 </label>
                 <select name="id_bom" id="id_bom" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
                     <option value="">-- Pilih Formula BOM (Opsional) --</option>
                     @foreach($daftarBom as $b)
-                        <option value="{{ $b->id_bom }}" {{ old('id_bom', $item->id_bom) == $b->id_bom ? 'selected' : '' }}>
-                            #{{ $b->id_bom }} - {{ $b->nama_item }} ({{ $b->kuantitas }} {{ $b->satuan }})
+                        <option value="{{ $b->id }}" {{ old('id_bom', $item->id_bom) == $b->id ? 'selected' : '' }}>
+                            #{{ $b->id }} - {{ $b->nama_bom }} ({{ $b->kuantitas }} {{ $b->satuan }})
                         </option>
                     @endforeach
                 </select>
+            </div> -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="harga_jual" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Harga Jual Per Unit (Rp) <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
+                            Rp
+                        </div>
+                        <input type="number" 
+                               step="any" 
+                               min="0" 
+                               name="harga_jual" 
+                               id="harga_jual" 
+                               value="{{ old('harga_jual', (float) ($item->harga_jual ?? 0)) }}" 
+                               required 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="jumlah_produk" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Jumlah Stok Fisik <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="number" 
+                           min="0" 
+                           name="jumlah_produk" 
+                           id="jumlah_produk" 
+                           value="{{ old('jumlah_produk', (int) ($item->stok ?? $item->jumlah_produk ?? 0)) }}" 
+                           required 
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
             </div>
 
-            <div>
-                <label for="jumlah_produk" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Jumlah Stok Fisik <span class="text-rose-500">*</span>
-                </label>
-                <input type="number" 
-                       min="0" 
-                       name="jumlah_produk" 
-                       id="jumlah_produk" 
-                       value="{{ old('jumlah_produk', $item->jumlah_produk) }}" 
-                       required 
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Satuan Unit
+                    </label>
+                    <select name="satuan" id="satuan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        @foreach(['Pcs', 'Unit', 'Botol', 'Bungkus', 'Kg', 'Box'] as $sat)
+                            <option value="{{ $sat }}" {{ old('satuan', $item->satuan ?? 'Pcs') === $sat ? 'selected' : '' }}>{{ $sat }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label for="kategori" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Kategori Kasir
+                    </label>
+                    <select name="kategori" id="kategori" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="pangan" {{ old('kategori', $item->kategori ?? 'pangan') === 'pangan' ? 'selected' : '' }}>Makanan & Minuman</option>
+                        <option value="kriya" {{ old('kategori', $item->kategori) === 'kriya' ? 'selected' : '' }}>Minyak VCO / Kriya</option>
+                    </select>
+                </div>
             </div>
         </div>
 

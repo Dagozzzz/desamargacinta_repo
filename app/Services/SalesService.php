@@ -89,8 +89,8 @@ class SalesService
             $processedItems = [];
 
             foreach ($items as $item) {
-                $produk = Produk::find($item['id_produk'] ?? null);
-                if (!$produk || !$produk->status_aktif) {
+                $produk = Produk::where('id_produk', $item['id_produk'] ?? null)->lockForUpdate()->first();
+                if (!$produk || $produk->status_aktif === false) {
                     throw new SalesTransactionException(
                         'Produk ' . ($produk->nama_produk ?? 'Pilihan') . ' sudah tidak aktif dijual.',
                         'ERR-POS-03',
@@ -99,9 +99,25 @@ class SalesService
                 }
 
                 $qty = Rupiah::parse($item['jumlah_produk'] ?? 1);
-                // Snapshot harga: gunakan harga saat kasir memilih jika offline (ERR-OFF-05) atau harga terkini
-                $hargaSatuan = isset($item['harga_satuan']) ? Rupiah::parse($item['harga_satuan']) : (string) $produk->harga_jual;
-                $hppSatuan = (string) $produk->hpp_terakhir; // A-10 snapshot
+                $stokTersedia = (float) ($produk->stok ?? $produk->jumlah_produk ?? 0);
+                if ($stokTersedia < (float) $qty) {
+                    throw new SalesTransactionException(
+                        "Stok produk '{$produk->nama_produk}' tidak mencukupi (tersedia: " . rtrim(rtrim(number_format($stokTersedia, 2, ',', '.'), '0'), ',') . ').',
+                        'ERR-POS-04',
+                        422
+                    );
+                }
+
+                // Otomatis ambil harga jual dari Master Produk Jadi
+                $hargaMaster = (float) ($produk->harga_jual ?? 0);
+                $hargaSatuan = $hargaMaster > 0
+                    ? Rupiah::parse($hargaMaster)
+                    : Rupiah::parse($item['harga_satuan'] ?? 0);
+
+                $rawHpp = $produk->hpp_terakhir
+                    ?? \App\Models\BiayaProduksi::where('id_produk', $produk->id_produk)->orderByDesc('id_biaya_produksi')->value('hpp_per_unit')
+                    ?? 0;
+                $hppSatuan = Rupiah::parse($rawHpp); // A-10 snapshot
 
                 $subtotal = Rupiah::mul($qty, $hargaSatuan, 2);
                 $subtotalHpp = Rupiah::mul($qty, $hppSatuan, 2);
@@ -109,11 +125,12 @@ class SalesService
                 $totalTransaksi = Rupiah::add($totalTransaksi, $subtotal, 2);
                 $totalHpp = Rupiah::add($totalHpp, $subtotalHpp, 2);
 
-                // Pengurangan stok produk (A-06)
-                $produk->decrement('stok', (float) $qty);
-                if (!is_null($produk->jumlah_produk)) {
-                    $produk->decrement('jumlah_produk', (int) $qty);
-                }
+                // Pengurangan stok & jumlah_produk pada Master Produk Jadi secara otomatis (A-06)
+                $stokBaru = max(0, $stokTersedia - (float) $qty);
+                $produk->update([
+                    'stok'          => $stokBaru,
+                    'jumlah_produk' => (int) round($stokBaru),
+                ]);
 
                 $processedItems[] = [
                     'id_produk' => $produk->id_produk,

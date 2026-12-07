@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\SalesTransactionException;
 use App\Http\Requests\StoreSaleRequest;
 use App\Models\Penjualan;
+use App\Models\Umkm;
 use App\Models\User;
 use App\Services\SalesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class PenjualanController extends Controller
 {
@@ -71,12 +74,38 @@ class PenjualanController extends Controller
      */
     public function checkout(StoreSaleRequest $request): JsonResponse
     {
+        $idUmkm = Umkm::defaultId();
         $user = Auth::user() ?? User::first();
-        $payload = $request->validated();
-        $payload['id_umkm'] = $user->id_umkm ?? 1;
-        $payload['id_user'] = $user->id_user ?? 1;
+        if (!$user) {
+            $user = User::firstOrCreate(
+                ['email' => 'bu_ani@gmail.com'],
+                [
+                    'id_umkm'       => $idUmkm,
+                    'username'      => 'bu_ani@gmail.com',
+                    'password_hash' => Hash::make('password123'),
+                    'nama_lengkap'  => 'Bu Ani (Pemilik Usaha)',
+                    'role'          => 'pemilik',
+                ]
+            );
+        }
 
-        $sale = $this->salesService->createSale($payload);
+        $payload = $request->validated();
+        $payload['id_umkm'] = $user->id_umkm ?? $idUmkm;
+        $payload['id_user'] = $user->id_user;
+
+        try {
+            $sale = $this->salesService->createSale($payload);
+        } catch (SalesTransactionException $e) {
+            return response()->json([
+                'success'    => false,
+                'error_code' => $e->getErrorCode(),
+                'message'    => $e->getMessage(),
+            ], $e->getHttpStatusCode());
+        }
+
+        $updatedStocks = $sale->detailPenjualan->mapWithKeys(function ($detail) {
+            return [$detail->id_produk => (float) ($detail->produk->stok ?? $detail->produk->jumlah_produk ?? 0)];
+        });
 
         return response()->json([
             'success' => true,
@@ -91,6 +120,7 @@ class PenjualanController extends Controller
                 'kembalian'       => (float) $sale->kembalian,
                 'metode_bayar'    => $sale->metode_bayar,
                 'status'          => $sale->status,
+                'updated_stocks'  => $updatedStocks,
             ],
         ]);
     }

@@ -14,7 +14,7 @@
 
     <div>
         <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Tambah Master Data Produk Jadi</h1>
-        <p class="text-sm text-slate-500 mt-1">Daftarkan item produk jadi dan kaitkan ke formula Bill of Material (BOM).</p>
+        <p class="text-sm text-slate-500 mt-1">Daftarkan item produk jadi dan samakan ke Bill of Material (BOM).</p>
     </div>
 
     <form action="{{ route('master.produk.store') }}" method="POST" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
@@ -53,17 +53,65 @@
 </select>
             </div> -->
 
-            <div>
-                <label for="jumlah_produk" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Jumlah Stok Fisik Awal <span class="text-rose-500">*</span>
-                </label>
-                <input type="number" 
-                       min="" 
-                       name="jumlah_produk" 
-                       id="jumlah_produk" 
-                       value="{{ old('jumlah_produk', '0') }}" 
-                       required 
-                       class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="harga_jual" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Harga Jual Per Unit (Rp) <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
+                            Rp
+                        </div>
+                        <input type="number" 
+                               step="any" 
+                               min="0" 
+                               name="harga_jual" 
+                               id="harga_jual" 
+                               value="{{ old('harga_jual', '') }}" 
+                               required 
+                               placeholder="Contoh: 15000" 
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="jumlah_produk" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Jumlah Stok Fisik Awal <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="number" 
+                           min="0" 
+                           name="jumlah_produk" 
+                           id="jumlah_produk" 
+                           value="{{ old('jumlah_produk', '0') }}" 
+                           required 
+                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Satuan Unit
+                    </label>
+                    <select name="satuan" id="satuan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="Pcs" {{ old('satuan', 'Pcs') === 'Pcs' ? 'selected' : '' }}>Pcs</option>
+                        <option value="Unit" {{ old('satuan') === 'Unit' ? 'selected' : '' }}>Unit</option>
+                        <option value="Botol" {{ old('satuan') === 'Botol' ? 'selected' : '' }}>Botol</option>
+                        <option value="Bungkus" {{ old('satuan') === 'Bungkus' ? 'selected' : '' }}>Bungkus</option>
+                        <option value="Kg" {{ old('satuan') === 'Kg' ? 'selected' : '' }}>Kg</option>
+                        <option value="Box" {{ old('satuan') === 'Box' ? 'selected' : '' }}>Box</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="kategori" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Kategori Kasir
+                    </label>
+                    <select name="kategori" id="kategori" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="pangan" {{ old('kategori', 'pangan') === 'pangan' ? 'selected' : '' }}>Makanan & Minuman</option>
+                        <option value="kriya" {{ old('kategori') === 'kriya' ? 'selected' : '' }}>Minyak VCO / Kriya</option>
+                    </select>
+                </div>
             </div>
         </div>
 

@@ -78,6 +78,12 @@ class JournalService
         $akunKas = ($metodeBayar === 'QRIS') ? '1102' : '1101';
         $keteranganKas = ($metodeBayar === 'QRIS') ? 'Penerimaan Penjualan QRIS' : 'Penerimaan Penjualan Tunai';
 
+        Coa::firstOrCreate(['kode_akun' => '1101'], ['nama_akun' => 'Kas Toko / Tunai', 'jenis_akun' => 'Aset']);
+        Coa::firstOrCreate(['kode_akun' => '1102'], ['nama_akun' => 'Kas Bank / QRIS', 'jenis_akun' => 'Aset']);
+        Coa::firstOrCreate(['kode_akun' => '4101'], ['nama_akun' => 'Pendapatan Penjualan Produk', 'jenis_akun' => 'Pendapatan']);
+        Coa::firstOrCreate(['kode_akun' => '5101'], ['nama_akun' => 'Harga Pokok Penjualan (HPP)', 'jenis_akun' => 'Beban']);
+        Coa::firstOrCreate(['kode_akun' => '1104'], ['nama_akun' => 'Persediaan Barang Jadi', 'jenis_akun' => 'Aset']);
+
         $entries = [
             // 1. Pengakuan Pendapatan
             [

@@ -31,7 +31,8 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 overflow-y-auto max-h-[calc(100vh-210px)] pr-1">
             <template x-for="product in filteredProducts" :key="product.id_produk">
                 <div @click="addToCart(product)"
-                     class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden cursor-pointer hover:border-green-500 hover:shadow-md active:scale-95 transition flex flex-col min-h-[160px] p-2 relative">
+                     :class="product.stok <= 0 ? 'opacity-60 cursor-not-allowed bg-gray-50' : 'bg-white cursor-pointer hover:border-green-500 hover:shadow-md active:scale-95'"
+                     class="rounded-2xl shadow-sm border border-gray-200 overflow-hidden transition flex flex-col min-h-[160px] p-2 relative">
                     {{-- Foto Produk / Thumbnail (< 80 KB atau Inisial Placeholder) --}}
                     <div class="w-full h-28 bg-gray-100 rounded-xl overflow-hidden flex items-center justify-center relative">
                         <img :src="product.gambar_url" 
@@ -39,6 +40,9 @@
                              class="w-full h-full object-cover"
                              onerror="this.src='/images/placeholder-product.png'">
                         <span class="absolute bottom-1 right-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded font-bold" x-text="product.satuan"></span>
+                        <span class="absolute top-1 left-1 text-[10px] px-1.5 py-0.5 rounded font-bold shadow-sm"
+                              :class="product.stok <= 0 ? 'bg-red-600 text-white' : (product.stok <= 5 ? 'bg-amber-500 text-white' : 'bg-emerald-600/90 text-white')"
+                              x-text="product.stok <= 0 ? 'Habis' : ('Stok: ' + product.stok)"></span>
                     </div>
 
                     {{-- Nama dan Harga Huruf Besar (Bu Sinta) --}}
@@ -222,8 +226,16 @@ function cashierPos() {
         },
 
         addToCart(product) {
+            if ((product.stok ?? 0) <= 0) {
+                alert(`Stok "${product.nama_produk}" sudah habis.`);
+                return;
+            }
             const idx = this.cart.findIndex(i => i.id_produk === product.id_produk);
             if (idx > -1) {
+                if (this.cart[idx].qty >= product.stok) {
+                    alert(`Stok "${product.nama_produk}" hanya tersedia ${product.stok} ${product.satuan}.`);
+                    return;
+                }
                 this.cart[idx].qty += 1;
             } else {
                 this.cart.push({
@@ -240,6 +252,12 @@ function cashierPos() {
         },
 
         increaseQty(index) {
+            const item = this.cart[index];
+            const product = this.products.find(p => p.id_produk === item.id_produk);
+            if (product && item.qty >= product.stok) {
+                alert(`Stok "${item.nama_produk}" hanya tersedia ${product.stok} ${item.satuan}.`);
+                return;
+            }
             this.cart[index].qty += 1;
             this.cashReceived = this.totalCartAmount();
         },
@@ -309,11 +327,29 @@ function cashierPos() {
                         body: JSON.stringify(payload)
                     });
                     const data = await res.json();
-                    if (data.success) {
+                    if (res.ok && data.success) {
+                        const soldItems = [...this.cart];
+                        const updatedStocks = data.data?.updated_stocks || {};
+                        soldItems.forEach(sold => {
+                            const prod = this.products.find(p => p.id_produk === sold.id_produk);
+                            if (prod) {
+                                if (updatedStocks[sold.id_produk] !== undefined) {
+                                    prod.stok = parseFloat(updatedStocks[sold.id_produk]);
+                                } else {
+                                    prod.stok = Math.max(0, (parseFloat(prod.stok) || 0) - sold.qty);
+                                }
+                                prod.jumlah_produk = prod.stok;
+                            }
+                        });
+                        if (window.posOfflineDb) {
+                            window.posOfflineDb.cacheProducts(this.products);
+                        }
                         this.lastTransaction = data.data;
                         this.clearCart();
                         return;
                     }
+                    alert(data.message || 'Gagal memproses transaksi penjualan.');
+                    return;
                 } catch (e) {
                     console.warn('Gagal koneksi server, beralih ke IndexedDB...');
                 }

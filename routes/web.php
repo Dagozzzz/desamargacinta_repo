@@ -76,15 +76,19 @@ Route::get('/kalkulator-hpp', fn() => redirect()->route('transaksi.biaya-produks
 Route::get('/pos', function () {
     $products = \App\Models\Produk::where('status_aktif', true)
         ->orWhereNull('status_aktif')
+        ->orderBy('nama_produk', 'asc')
         ->get()
         ->map(function ($p) {
+            $stokTersedia = (float) ($p->stok ?? $p->jumlah_produk ?? 0);
             return [
-                'id_produk'   => $p->id_produk,
-                'nama_produk' => $p->nama_produk,
-                'kategori'    => $p->kategori ?? 'pangan',
-                'harga_jual'  => (float) ($p->harga_jual ?? 0),
-                'satuan'      => $p->satuan ?? 'unit',
-                'gambar_url'  => $p->gambar_url ?: '/images/placeholder-product.svg',
+                'id_produk'     => $p->id_produk,
+                'nama_produk'   => $p->nama_produk,
+                'kategori'      => $p->kategori ?? 'pangan',
+                'harga_jual'    => (float) ($p->harga_jual ?? 0),
+                'stok'          => $stokTersedia,
+                'jumlah_produk' => (int) ($p->jumlah_produk ?? $stokTersedia),
+                'satuan'        => $p->satuan ?? 'unit',
+                'gambar_url'    => $p->gambar_url ?: '/images/placeholder-product.svg',
             ];
         });
 

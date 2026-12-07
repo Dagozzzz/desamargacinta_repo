@@ -23,16 +23,20 @@
             </div>
         </div>
 
-        <dl class="grid grid-cols-2 gap-4 text-xs">
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
                 <span class="text-slate-400 block mb-0.5">Formula BOM Terkait:</span>
                 <span class="font-bold text-slate-800">
-                    {{ $item->bom ? $item->bom->nama_item : 'Belum dihubungkan' }}
+                    {{ $item->bom ? ($item->bom->nama_bom ?? $item->bom->nama_item ?? '-') : 'Belum dihubungkan' }}
                 </span>
             </div>
             <div>
+                <span class="text-slate-400 block mb-0.5">Harga Jual Per Unit:</span>
+                <span class="font-bold font-mono text-emerald-700 text-sm">Rp {{ number_format((float) ($item->harga_jual ?? 0), 0, ',', '.') }}</span>
+            </div>
+            <div>
                 <span class="text-slate-400 block mb-0.5">Stok Fisik Tersedia:</span>
-                <span class="font-bold font-mono text-blue-700 text-sm">{{ number_format($item->jumlah_produk) }} Unit</span>
+                <span class="font-bold font-mono text-blue-700 text-sm">{{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} {{ $item->satuan ?? 'Unit' }}</span>
             </div>
         </dl>
     </div>

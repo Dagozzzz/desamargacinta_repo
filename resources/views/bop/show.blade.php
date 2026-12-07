@@ -26,12 +26,37 @@
             </div>
         </div>
 
-        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-            <span class="text-[11px] font-semibold text-rose-700 uppercase tracking-wider block">Total Biaya Overhead Pabrik</span>
-            <span class="text-2xl font-extrabold font-mono text-rose-800 block mt-1">
-                Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
-            </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Jenis Biaya Overhead</span>
+                <span class="text-lg font-bold text-slate-800 block mt-1">
+                    {{ ucfirst($item->jenis_biaya ?? 'variabel') }}
+                </span>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+                <span class="text-[11px] font-semibold text-rose-700 uppercase tracking-wider block">Total Biaya Overhead Pabrik</span>
+                <span class="text-2xl font-extrabold font-mono text-rose-800 block mt-1">
+                    Rp {{ number_format((float) $item->total_biaya, 0, ',', '.') }}
+                </span>
+            </div>
         </div>
+
+        @if($item->billOfMaterial)
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700">
+                        <i class="fa-solid fa-sitemap text-rose-600 mr-1.5"></i>
+                        Terhubung ke BOM: {{ $item->billOfMaterial->kode_bom }} — {{ $item->billOfMaterial->nama_bom }}
+                    </span>
+                    <a href="{{ route('master.bill-of-material.show', $item->billOfMaterial->id) }}" class="text-xs font-semibold text-brand-700 hover:underline">
+                        Lihat Detail BOM
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500">
+                    Output standar: {{ rtrim(rtrim(number_format($item->billOfMaterial->kuantitas, 2, ',', '.'), '0'), ',') }} {{ $item->billOfMaterial->satuan }} | Komponen: {{ $item->billOfMaterial->details->pluck('nama_bahan_baku')->join(', ') ?: '-' }}
+                </p>
+            </div>
+        @endif
     </div>
 
 </div>
