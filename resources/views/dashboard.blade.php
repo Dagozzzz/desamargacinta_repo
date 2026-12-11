@@ -10,11 +10,11 @@
     <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30 mb-3">
-                <i class="fa-solid fa-chart-line mr-1.5"></i> Ringkasan Sistem ERP
+                <i class="fa-solid fa-chart-line mr-1.5"></i> Aplikasi keuangan GTI
             </span>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Selamat Datang di Sistem Manufaktur GTI</h1>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Selamat Datang di Sistem perhitungan HPP</h1>
             <p class="text-sm text-slate-300 mt-2 max-w-xl">
-                Kelola master formula bahan baku (Bill of Material), data produk jadi, dan perhitungan kebutuhan manufaktur secara terintegrasi.
+                Kelola master data Bill of Material, produk jadi.
             </p>
         </div>
         <div class="flex items-center gap-3">
@@ -29,7 +29,7 @@
         <!-- Stat 1: Total BOM -->
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Formula BOM Terdaftar</p>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">BOM Terdaftar</p>
                 <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ number_format($totalBom) }}</p>
                 <a href="{{ route('master.bill-of-material.index') }}" class="text-xs text-brand-600 hover:underline mt-1 inline-flex items-center">
                     Lihat Master BOM <i class="fa-solid fa-arrow-right ml-1 text-[10px]"></i>
@@ -69,8 +69,8 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-100 flex items-center justify-between">
             <div>
-                <h3 class="text-base font-bold text-slate-900">Formula Bill of Material Terbaru</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Daftar formula BOM yang baru saja ditambahkan ke sistem.</p>
+                <h3 class="text-base font-bold text-slate-900">Bill of Material Terbaru</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Daftar BOM yang baru saja ditambahkan ke sistem.</p>
             </div>
             <a href="{{ route('master.bill-of-material.index') }}" class="text-xs font-semibold text-brand-600 hover:text-brand-700">
                 Lihat Semua BOM &rarr;
@@ -82,7 +82,7 @@
                 <thead class="bg-slate-50 text-xs uppercase font-semibold text-slate-500 tracking-wider">
                     <tr>
                         <th class="py-3 px-4">Kode BOM</th>
-                        <th class="py-3 px-4">Nama Formula BOM</th>
+                        <th class="py-3 px-4">Nama Produk</th>
                         <th class="py-3 px-4">Produk Jadi</th>
                         <th class="py-3 px-4 text-center">Jml Komponen</th>
                         <th class="py-3 px-4 text-right">Total Biaya Komponen</th>
