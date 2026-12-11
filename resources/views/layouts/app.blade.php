@@ -183,12 +183,18 @@
         <!-- Sidebar User Footer -->
         <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-brand-700 text-white flex items-center justify-center font-bold text-xs">
-                AD
+                {{ strtoupper(substr(auth()->user()->nama_lengkap ?? 'AD', 0, 2)) }}
             </div>
             <div class="flex-1 min-w-0">
-                <p class="text-xs font-semibold text-white truncate">Administrator</p>
-                <p class="text-[10px] text-slate-400 truncate">admin@gti-mfg.com</p>
+                <p class="text-xs font-semibold text-white truncate">{{ auth()->user()->nama_lengkap ?? 'Administrator' }}</p>
+                <p class="text-[10px] text-slate-400 truncate">{{ auth()->user()->email ?? 'admin@gti-mfg.com' }}</p>
             </div>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" title="Keluar" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-right-from-bracket text-xs"></i>
+                </button>
+            </form>
         </div>
 
     </aside>
