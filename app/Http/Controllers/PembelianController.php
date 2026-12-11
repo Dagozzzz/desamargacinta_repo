@@ -56,17 +56,39 @@ class PembelianController extends Controller
         $validated = $request->validate([
             'tanggal'                  => 'required|date',
             'items'                    => 'required|array|min:1',
-            'items.*.nama_bahan_baku'  => 'required|string|max:150',
-            'items.*.jumlah'           => 'required|numeric|min:0.01',
+            'items.*.nama_bahan_baku'  => 'required|string|min:2|max:20',
+            'items.*.jumlah'           => 'required|numeric|min:1|decimal:0,2',
             'items.*.satuan'           => 'required|in:kg,liter,gram,pcs',
-            'items.*.total_harga'      => 'required|numeric|min:0',
+            'items.*.total_harga'      => 'required|numeric|gt:0|decimal:0,2',
         ], [
-            'items.required'                   => 'Minimal harus ada 1 bahan baku yang diinput.',
-            'items.*.nama_bahan_baku.required' => 'Nama bahan baku wajib diisi.',
-            'items.*.jumlah.required'          => 'Jumlah pembelian wajib diisi.',
-            'items.*.satuan.required'          => 'Satuan wajib dipilih.',
-            'items.*.total_harga.required'     => 'Total harga wajib diisi.',
+            'tanggal.required'                       => 'Tanggal pembelian wajib diisi.',
+            'tanggal.date'                            => 'Tanggal pembelian harus berupa tanggal yang valid.',
+            'items.required'                          => 'Minimal harus ada 1 bahan baku yang diinput.',
+            'items.array'                             => 'Daftar bahan baku tidak valid.',
+            'items.min'                               => 'Minimal harus ada 1 bahan baku yang diinput.',
+            'items.*.nama_bahan_baku.required'        => 'Terjadi kesalahan masukan. Nama bahan baku wajib diisi.',
+            'items.*.nama_bahan_baku.string'          => 'Terjadi kesalahan masukan. Nama bahan baku harus berupa teks.',
+            'items.*.nama_bahan_baku.min'             => 'Terjadi kesalahan masukan. Nama bahan baku tidak boleh kurang dari 2 karakter.',
+            'items.*.nama_bahan_baku.max'             => 'Terjadi kesalahan masukan. Nama bahan baku tidak boleh lebih dari 20 karakter.',
+            'items.*.jumlah.required'                 => 'Terjadi kesalahan masukan. Jumlah wajib diisi.',
+            'items.*.jumlah.numeric'                  => 'Terjadi kesalahan masukan. Jumlah harus berupa angka.',
+            'items.*.jumlah.min'                      => 'Terjadi kesalahan masukan. Jumlah tidak boleh kurang dari 1.',
+            'items.*.jumlah.decimal'                  => 'Terjadi kesalahan masukan. Jumlah maksimal memiliki 2 angka di belakang koma.',
+            'items.*.satuan.required'                => 'Terjadi kesalahan masukan. Satuan wajib dipilih.',
+            'items.*.satuan.in'                      => 'Terjadi kesalahan masukan. Satuan yang dipilih tidak valid.',
+            'items.*.total_harga.required'            => 'Terjadi kesalahan masukan. Total harga wajib diisi.',
+            'items.*.total_harga.numeric'             => 'Terjadi kesalahan masukan. Total harga harus berupa angka.',
+            'items.*.total_harga.gt'                  => 'Terjadi kesalahan masukan. Total harga harus lebih besar dari Rp 0,00.',
+            'items.*.total_harga.decimal'             => 'Terjadi kesalahan masukan. Total harga maksimal memiliki 2 angka di belakang koma.',
         ]);
+
+        foreach ($validated['items'] as $index => $item) {
+            if (round((float) $item['total_harga'] / (float) $item['jumlah'], 2) <= 0) {
+                return back()
+                    ->withErrors(["items.{$index}.harga_satuan" => 'Terjadi kesalahan masukan. Harga satuan hasil perhitungan harus lebih besar dari Rp 0,00.'])
+                    ->withInput();
+            }
+        }
 
         $pembelian = DB::transaction(function () use ($validated) {
             $idUmkm = Umkm::defaultId();
