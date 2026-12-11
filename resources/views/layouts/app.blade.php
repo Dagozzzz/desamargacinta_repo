@@ -65,12 +65,9 @@
         
         <!-- Brand Header -->
         <div class="h-16 flex items-center px-6 bg-slate-950 border-b border-slate-800/80 gap-3">
-            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold shadow-md shadow-brand-500/20">
-                <i class="fa-solid fa-cubes-stacked text-base"></i>
-            </div>
+            <img src="/images/logo-gti.png" alt="Logo GTI" class="w-9 h-9 rounded-xl object-cover shadow-md border border-slate-700/60">
             <div>
-                <span class="text-white font-bold text-base tracking-tight">GTI <span class="text-brand-500">ERP</span></span>
-                <span class="block text-[10px] text-slate-400 -mt-1 font-medium">Sistem Manufaktur</span>
+                <span class="text-white font-bold text-base tracking-tight">GTI</span>
             </div>
         </div>
 

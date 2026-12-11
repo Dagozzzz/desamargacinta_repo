@@ -113,8 +113,6 @@
                        name="komponen_biaya" 
                        id="komponen_biaya" 
                        value="{{ old('komponen_biaya') }}" 
-                       maxlength="20"
-                       oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '').slice(0, 20)"
                        required 
                        placeholder="Contoh: Listrik Pabrik, Gas LPG (maks 20 huruf)" 
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
@@ -139,14 +137,10 @@
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
                             Rp
                         </div>
-                        <input type="number" 
-                               step="1" 
-                               min="0" 
+                        <input type="text" 
                                name="total_biaya" 
                                id="total_biaya" 
                                value="{{ old('total_biaya', '') }}" 
-                               onkeydown="if(['-','+','e','E','.',','].includes(event.key)) event.preventDefault()"
-                               oninput="this.value = this.value.replace(/[^0-9]/g, '')"
                                required 
                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
                     </div>

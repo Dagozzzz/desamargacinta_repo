@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Dashboard')
-@section('page_title', 'Dashboard Manufaktur')
+@section('page_title', 'Dashboard')
 
 @section('content')
 <div class="space-y-6">
