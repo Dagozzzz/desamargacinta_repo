@@ -124,8 +124,8 @@
                         Alokasi Jam Kerja (Jam) <span class="text-rose-500">*</span>
                     </label>
                     <input type="number" 
-                           step="any" 
-                           min="0.01" 
+                           step="1" 
+                           min="1" 
                            name="jam_kerja" 
                            id="jam_kerja" 
                            value="{{ old('jam_kerja', 1) }}" 
@@ -143,11 +143,11 @@
                             Rp
                         </div>
                         <input type="number" 
-                               step="any" 
+                               step="1" 
                                min="1" 
                                name="tarif_per_jam" 
                                id="tarif_per_jam" 
-                               value="{{ old('tarif_per_jam', '') }}" 
+                               value="{{ old('tarif_per_jam', 1) }}" 
                                oninput="hitungEstimasiBtkl()"
                                required 
                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 font-mono text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 transition">
