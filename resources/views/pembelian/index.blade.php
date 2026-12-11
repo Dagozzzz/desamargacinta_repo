@@ -31,7 +31,7 @@
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <h2 class="text-base font-bold text-slate-900 mb-4">Catat pembelian baru</h2>
 
-            <form action="{{ route('transaksi.pembelian.store') }}" method="POST" class="space-y-4">
+            <form action="{{ route('transaksi.pembelian.store') }}" method="POST" class="space-y-4" novalidate>
                 @csrf
 
                 <!-- ID Pembelian Otomatis & Tanggal -->
@@ -45,6 +45,9 @@
                         <label class="block text-xs font-medium text-slate-500 mb-1">Tanggal</label>
                         <input type="date" name="tanggal" value="{{ old('tanggal', date('Y-m-d')) }}" required
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        @error('tanggal')
+                            <p class="mt-1 text-xs text-rose-600" role="alert">{{ $message }}</p>
+                        @enderror
                     </div>
                 </div>
 
@@ -57,11 +60,13 @@
                             + Tambah Bahan
                         </button>
                     </div>
+                    @error('items')
+                        <p class="text-xs text-rose-600" role="alert">{{ $message }}</p>
+                    @enderror
 
                     <template x-for="(item, index) in items" :key="index">
                         <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3 relative">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-500" x-text="'Bahan #' + (index + 1)"></span>
                                 <button type="button" @click="removeItem(index)" x-show="items.length > 1"
                                         class="text-xs text-rose-500 hover:text-rose-700 font-semibold">
                                     <i class="fa-solid fa-trash-can mr-1"></i> Hapus
@@ -72,32 +77,52 @@
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">Nama Bahan Baku</label>
                                 <input type="text" :name="'items[' + index + '][nama_bahan_baku]'" x-model="item.nama_bahan_baku"
-                                       placeholder="Ketik nama bahan baku (misal: Garam halus, Singkong)..." required
-                                       class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                       placeholder="Ketik nama bahan baku (misal: Garam halus, Singkong)..." minlength="2" maxlength="20" required
+                                       :aria-invalid="errorFor(index, 'nama_bahan_baku') ? 'true' : 'false'"
+                                       @input="clearError(index, 'nama_bahan_baku')"
+                                       :class="errorFor(index, 'nama_bahan_baku') ? 'border-rose-400' : 'border-slate-200'"
+                                       class="w-full px-3 py-2 rounded-xl border bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <p x-show="errorFor(index, 'nama_bahan_baku')" x-text="errorFor(index, 'nama_bahan_baku')"
+                                   class="mt-1 text-xs text-rose-600" role="alert"></p>
                             </div>
 
                             <!-- Jumlah, Satuan, dan Total Harga Manual -->
                             <div class="grid grid-cols-12 gap-2">
                                 <div class="col-span-4">
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Jumlah</label>
-                                    <input type="number" step="0.01" min="0.01" :name="'items[' + index + '][jumlah]'" x-model.number="item.jumlah" required
-                                           class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <input type="number" step="0.01" min="1" :name="'items[' + index + '][jumlah]'" x-model.number="item.jumlah" required
+                                           :aria-invalid="errorFor(index, 'jumlah') ? 'true' : 'false'"
+                                           @input="clearError(index, 'jumlah'); clearError(index, 'harga_satuan')"
+                                           :class="errorFor(index, 'jumlah') ? 'border-rose-400' : 'border-slate-200'"
+                                           class="w-full px-3 py-2 rounded-xl border bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <p x-show="errorFor(index, 'jumlah')" x-text="errorFor(index, 'jumlah')"
+                                       class="mt-1 text-xs text-rose-600" role="alert"></p>
                                 </div>
                                 <div class="col-span-3">
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Satuan</label>
                                     <select :name="'items[' + index + '][satuan]'" x-model="item.satuan" required
-                                            class="w-full px-2 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                            :aria-invalid="errorFor(index, 'satuan') ? 'true' : 'false'"
+                                            @change="clearError(index, 'satuan')"
+                                            :class="errorFor(index, 'satuan') ? 'border-rose-400' : 'border-slate-200'"
+                                            class="w-full px-2 py-2 rounded-xl border bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                                         <option value="kg">kg</option>
                                         <option value="liter">liter</option>
                                         <option value="gram">gram</option>
                                         <option value="pcs">pcs</option>
                                     </select>
+                                    <p x-show="errorFor(index, 'satuan')" x-text="errorFor(index, 'satuan')"
+                                       class="mt-1 text-xs text-rose-600" role="alert"></p>
                                 </div>
                                 <div class="col-span-5">
                                     <label class="block text-xs font-medium text-slate-600 mb-1">Total Harga (Rp)</label>
-                                    <input type="number" step="1" min="0" :name="'items[' + index + '][total_harga]'" x-model.number="item.total_harga"
+                                    <input type="number" step="0.01" min="0.01" :name="'items[' + index + '][total_harga]'" x-model.number="item.total_harga"
                                            placeholder="0" required
-                                           class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-sm text-right font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                           :aria-invalid="errorFor(index, 'total_harga') ? 'true' : 'false'"
+                                           @input="clearError(index, 'total_harga'); clearError(index, 'harga_satuan')"
+                                           :class="errorFor(index, 'total_harga') ? 'border-rose-400' : 'border-slate-200'"
+                                           class="w-full px-3 py-2 rounded-xl border bg-white text-slate-900 text-sm text-right font-mono focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <p x-show="errorFor(index, 'total_harga')" x-text="errorFor(index, 'total_harga')"
+                                       class="mt-1 text-xs text-rose-600" role="alert"></p>
                                 </div>
                             </div>
 
@@ -106,6 +131,8 @@
                                 <span class="text-slate-500">Harga satuan (hitung otomatis)</span>
                                 <span class="font-bold text-slate-800 font-mono" x-text="formatRupiah(unitPrice(item)) + ' / ' + item.satuan"></span>
                             </div>
+                            <p x-show="errorFor(index, 'harga_satuan')" x-text="errorFor(index, 'harga_satuan')"
+                               class="text-xs text-rose-600" role="alert"></p>
                         </div>
                     </template>
                 </div>
@@ -163,9 +190,6 @@
                                         @foreach($pbl->detailPembelian as $det)
                                             <div class="text-slate-800 font-medium">
                                                 {{ $det->nama_bahan_baku ?? ($det->bahanBaku->nama_bahan_baku ?? '-') }}
-                                                <span class="text-[11px] text-slate-400 font-mono">
-                                                    (@ Rp {{ number_format((float) $det->harga_beli, 0, ',', '.') }}/{{ $det->satuan ?? 'kg' }})
-                                                </span>
                                             </div>
                                         @endforeach
                                     </div>
@@ -207,9 +231,15 @@
 <script>
 function pembelianForm() {
     return {
-        items: [
-            { nama_bahan_baku: '', jumlah: 1, satuan: 'kg', total_harga: 0 }
-        ],
+        items: @js(old('items', [['nama_bahan_baku' => '', 'jumlah' => 1, 'satuan' => 'kg', 'total_harga' => 0]])),
+        errors: @js($errors->messages()),
+        errorFor(index, field) {
+            const messages = this.errors[`items.${index}.${field}`];
+            return messages ? messages[0] : '';
+        },
+        clearError(index, field) {
+            delete this.errors[`items.${index}.${field}`];
+        },
         addItem() {
             this.items.push({ nama_bahan_baku: '', jumlah: 1, satuan: 'kg', total_harga: 0 });
         },
