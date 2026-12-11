@@ -65,6 +65,9 @@
                         @php $btklId = $item->id_btkl ?? $item->id_btk; @endphp
                         <tr class="hover:bg-slate-50/60 transition">
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-700">
+<<<<<<< HEAD
+                                #{{ $item->id_btk ?? $item->id_btkl }}
+=======
                                 #{{ $btklId }}
                             </td>
                             <td class="py-3.5 px-4">
@@ -79,10 +82,11 @@
                                         Belum dikaitkan ke BOM
                                     </span>
                                 @endif
+>>>>>>> 50da1609d2998b10154ca9756a5907b1a43f6d69
                             </td>
                             <td class="py-3.5 px-4 font-semibold text-slate-900">
                                 <i class="fa-solid fa-user-gear text-purple-500 mr-2"></i>
-                                {{ $item->pekerja }}
+                                {{ $item->pekerja ?? $item->peran_pekerja }}
                             </td>
                             <td class="py-3.5 px-4 text-center font-mono text-xs text-slate-700">
                                 {{ rtrim(rtrim(number_format((float) ($item->jam_kerja ?: 1), 2, ',', '.'), '0'), ',') }} jam
@@ -95,6 +99,12 @@
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">
+<<<<<<< HEAD
+                                    <a href="{{ route('master.btkl.edit', $item->id_btk ?? $item->id_btkl) }}" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 inline-flex items-center justify-center transition">
+                                        <i class="fa-solid fa-pencil text-xs"></i>
+                                    </a>
+                                    <form action="{{ route('master.btkl.destroy', $item->id_btk ?? $item->id_btkl) }}" method="POST" onsubmit="return confirm('Hapus data tenaga kerja ini?');" class="inline-block">
+=======
                                     <a href="{{ route('master.btkl.show', $btklId) }}" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center transition">
                                         <i class="fa-regular fa-eye text-xs"></i>
                                     </a>
@@ -102,6 +112,7 @@
                                         <i class="fa-solid fa-pencil text-xs"></i>
                                     </a>
                                     <form action="{{ route('master.btkl.destroy', $btklId) }}" method="POST" onsubmit="return confirm('Hapus data tenaga kerja ini?');" class="inline-block">
+>>>>>>> 50da1609d2998b10154ca9756a5907b1a43f6d69
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 inline-flex items-center justify-center transition">

@@ -61,8 +61,10 @@
                             Rp
                         </div>
                         <input type="number" 
-                               step="0.01" 
-                               min="1" 
+                               step="1" 
+                               min="0" 
+                               onkeydown="if(['-','+','e','E','.',','].includes(event.key)) event.preventDefault()"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')" 
                                name="total_biaya" 
                                id="total_biaya" 
                                value="{{ old('total_biaya', $item->total_biaya) }}" 

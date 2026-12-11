@@ -114,7 +114,7 @@
                        id="komponen_biaya" 
                        value="{{ old('komponen_biaya') }}" 
                        required 
-                       placeholder="Contoh: Tagihan Listrik Pabrik, Gas LPG, Kemasan" 
+                       placeholder="Contoh: Listrik Pabrik, Gas LPG (maks 20 huruf)" 
                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 transition">
             </div>
 
@@ -137,9 +137,7 @@
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-xs font-semibold text-slate-400">
                             Rp
                         </div>
-                        <input type="number" 
-                               step="0.01" 
-                               min="1" 
+                        <input type="text" 
                                name="total_biaya" 
                                id="total_biaya" 
                                value="{{ old('total_biaya', '') }}" 
@@ -219,13 +217,28 @@
 
     function parseBOPVoice(text) {
         const lower = text.toLowerCase();
-        const biayaMatch = lower.match(/(?:biaya|sebesar|rp|total)\s*(\d+(?:[\.,]\d+)?)/i) || lower.match(/\b(\d{4,})\b/);
-        if (biayaMatch) {
-            document.getElementById('total_biaya').value = biayaMatch[1].replace(/[\.,]/g, '');
+        let biayaValue = null;
+
+        const ribuMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*(?:ribu|rb|k)\b/i);
+        const numMatch = lower.match(/(?:biaya|sebesar|rp|total)?\s*(\d{1,3}(?:[\.,]\d{3})+|\d{4,})\b/i);
+
+        if (ribuMatch) {
+            biayaValue = Math.round(parseFloat(ribuMatch[1].replace(',', '.')) * 1000);
+        } else if (numMatch) {
+            biayaValue = parseInt(numMatch[1].replace(/[\.,]/g, ''), 10);
+        }
+
+        if (biayaValue !== null && !isNaN(biayaValue)) {
+            document.getElementById('total_biaya').value = biayaValue;
         }
 
         let cleanedName = lower
-            .replace(/(?:biaya|sebesar|rp|total)\s*\d+/gi, '')
+            .replace(/(?:biaya|sebesar|rp|total)\s*\d+(?:[\.,]\d+)*(?:\s*(?:ribu|rb|k))?/gi, '')
+            .replace(/\b\d+(?:[\.,]\d+)*\s*(?:ribu|rb|k)\b/gi, '')
+            .replace(/\b\d{1,3}(?:[\.,]\d{3})+\b/gi, '')
+            .replace(/\b\d{4,}\b/gi, '')
+            .replace(/[.,]+$/g, '')
+            .replace(/\s+/g, ' ')
             .trim();
 
         if (cleanedName.length > 2) {
