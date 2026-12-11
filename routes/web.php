@@ -16,11 +16,17 @@ use App\Http\Controllers\DetailBomController;
 |--------------------------------------------------------------------------
 */
 
-// Halaman Utama: Redirect ke Dashboard
-Route::get('/', fn() => redirect()->route('dashboard'));
+// Halaman Utama: Redirect ke Login atau Dashboard
+Route::get('/', fn() => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
 
-// DASHBOARD UTAMA
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Autentikasi Login & Logout
+Route::get('/login', [\App\Http\Controllers\AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [\App\Http\Controllers\AuthController::class, 'login'])->name('login.post');
+Route::post('/logout', [\App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
+
+Route::middleware(['auth'])->group(function () {
+    // DASHBOARD UTAMA
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 // KELOMPOK MASTER DATA MANUFAKTUR (Sidebar Kiri)
 Route::prefix('master')->name('master.')->group(function () {
@@ -96,4 +102,5 @@ Route::get('/pos', function () {
 })->name('pos.index');
 Route::post('/pos/checkout', [\App\Http\Controllers\PenjualanController::class, 'checkout'])->name('pos.checkout');
 Route::get('/kasir-virtual', fn() => redirect()->route('pos.index'))->name('kasir.virtual');
+});
 

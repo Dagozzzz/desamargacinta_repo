@@ -36,14 +36,21 @@ class StoreBillOfMaterialRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama_bom.required'                     => 'Nama formula BOM wajib diisi.',
-            'kuantitas.required'                    => 'Kuantitas output wajib diisi.',
-            'satuan.required'                       => 'Satuan output wajib diisi.',
-            'components.required'                   => 'Minimal harus ada 1 komponen bahan baku.',
-            'components.*.nama_bahan_baku.required' => 'Nama bahan baku pada komponen wajib diisi.',
+            'nama_bom.required'                     => 'Nama produk wajib diisi.',
+            'nama_bom.min'                          => 'Nama produk minimal 2 karakter.',
+            'nama_bom.max'                          => 'Nama produk maksimal 20 karakter.',
+            'kuantitas.required'                    => 'Kuantitas wajib diisi.',
+            'kuantitas.min'                         => 'Kuantitas minimal 1.',
+            'satuan.required'                       => 'Satuan wajib diisi.',
+            'components.required'                   => 'Minimal harus ada 1 detai BOM.',
+            'components.*.nama_bahan_baku.required' => 'Nama komponen pada komponen wajib diisi.',
+            'components.*.nama_bahan_baku.min'      => 'Nama komponen minimal 2 karakter.',
+            'components.*.nama_bahan_baku.max'      => 'Nama komponen maksimal 20 karakter.',
             'components.*.jumlah_kebutuhan.required'=> 'Jumlah kebutuhan wajib diisi.',
-            'components.*.satuan.required'          => 'Satuan bahan baku wajib diisi.',
-            'components.*.harga_satuan.required'    => 'Harga satuan bahan baku wajib diisi.',
+            'components.*.jumlah_kebutuhan.min'     => 'Jumlah kebutuhan minimal 1.',
+            'components.*.satuan.required'          => 'Satuan wajib diisi.',
+            'components.*.harga_satuan.required'    => 'Harga satuan wajib diisi.',
+            'components.*.harga_satuan.min'         => 'Harga satuan minimal Rp 1.',
         ];
     }
 }
