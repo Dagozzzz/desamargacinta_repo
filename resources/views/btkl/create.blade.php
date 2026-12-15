@@ -241,8 +241,13 @@
 
     function parseBTKVoice(text) {
         const lower = text.toLowerCase();
-<<<<<<< HEAD
         let tarifValue = null;
+
+        const jamMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*jam\b/i);
+        if (jamMatch) {
+            const jamInput = document.getElementById('jam_kerja');
+            if (jamInput) jamInput.value = jamMatch[1].replace(',', '.');
+        }
 
         // 1. Cek format "20 ribu" / "20 rb" / "20k"
         const ribuMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*(?:ribu|rb|k)\b/i);
@@ -264,21 +269,7 @@
             .replace(/\b\d+(?:[\.,]\d+)*\s*(?:ribu|rb|k)\b/gi, '')
             .replace(/\b\d{1,3}(?:[\.,]\d{3})+\b/gi, '')
             .replace(/\b\d{4,}\b/gi, '')
-=======
-        const jamMatch = lower.match(/(\d+(?:[\.,]\d+)?)\s*jam\b/i);
-        if (jamMatch) {
-            document.getElementById('jam_kerja').value = jamMatch[1].replace(',', '.');
-        }
-
-        const tarifMatch = lower.match(/(?:tarif|upah|harga|rp|sebesar)\s*(\d+(?:[\.,]\d+)?)/i) || lower.match(/\b(\d{4,})\b/);
-        if (tarifMatch) {
-            document.getElementById('tarif_per_jam').value = tarifMatch[1].replace(/[\.,]/g, '');
-        }
-
-        let cleanedName = lower
-            .replace(/(?:tarif|upah|harga|rp|sebesar)\s*\d+/gi, '')
             .replace(/\d+(?:[\.,]\d+)?\s*jam\b/gi, '')
->>>>>>> 50da1609d2998b10154ca9756a5907b1a43f6d69
             .replace(/\bper\s*jam\b/gi, '')
             .replace(/[.,]+$/g, '')
             .replace(/\s+/g, ' ')
