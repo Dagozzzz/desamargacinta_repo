@@ -100,26 +100,31 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="satuan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Satuan Unit
+                        Satuan Unit <span class="text-rose-500">*</span>
                     </label>
-                    <select name="satuan" id="satuan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                        <option value="Pcs" {{ old('satuan', 'Pcs') === 'Pcs' ? 'selected' : '' }}>Pcs</option>
-                        <option value="Unit" {{ old('satuan') === 'Unit' ? 'selected' : '' }}>Unit</option>
-                        <option value="Botol" {{ old('satuan') === 'Botol' ? 'selected' : '' }}>Botol</option>
-                        <option value="Bungkus" {{ old('satuan') === 'Bungkus' ? 'selected' : '' }}>Bungkus</option>
-                        <option value="Kg" {{ old('satuan') === 'Kg' ? 'selected' : '' }}>Kg</option>
-                        <option value="Box" {{ old('satuan') === 'Box' ? 'selected' : '' }}>Box</option>
+                    <select name="satuan" id="satuan" required class="w-full px-4 py-2.5 rounded-xl border {{ $errors->has('satuan') ? 'border-rose-400 bg-rose-50/40 focus:ring-rose-500' : 'border-slate-200 bg-slate-50/50 focus:ring-blue-500' }} text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 transition">
+                        <option value="">-- Pilih Satuan --</option>
+                        @foreach(['Pcs', 'Unit', 'Botol', 'Bungkus', 'Kg', 'Box'] as $sat)
+                            <option value="{{ $sat }}" {{ old('satuan') === $sat ? 'selected' : '' }}>{{ $sat }}</option>
+                        @endforeach
                     </select>
+                    @error('satuan')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600 flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> {{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
                     <label for="kategori" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Kategori Produk
+                        Kategori Produk <span class="text-rose-500">*</span>
                     </label>
-                    <select name="kategori" id="kategori" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
-                        <option value="pangan" {{ old('kategori', 'pangan') === 'pangan' ? 'selected' : '' }}>Makanan & Minuman</option>
+                    <select name="kategori" id="kategori" required class="w-full px-4 py-2.5 rounded-xl border {{ $errors->has('kategori') ? 'border-rose-400 bg-rose-50/40 focus:ring-rose-500' : 'border-slate-200 bg-slate-50/50 focus:ring-blue-500' }} text-slate-900 text-sm focus:bg-white focus:outline-none focus:ring-2 transition">
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="pangan" {{ old('kategori') === 'pangan' ? 'selected' : '' }}>Makanan & Minuman</option>
                         <option value="kriya" {{ old('kategori') === 'kriya' ? 'selected' : '' }}>Minyak VCO / Kriya</option>
                     </select>
+                    @error('kategori')
+                        <p class="mt-1.5 text-xs font-medium text-rose-600 flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> {{ $message }}</p>
+                    @enderror
                 </div>
             </div>
         </div>

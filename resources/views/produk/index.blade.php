@@ -65,11 +65,7 @@
                                 Rp {{ number_format((float) ($item->harga_jual ?? 0), 0, ',', '.') }}
                             </td>
                             <td class="py-3.5 px-4 text-center font-mono font-bold text-slate-800">
-<<<<<<< HEAD
-                                {{ number_format((float) ($item->stok > 0 ? $item->stok : ($item->jumlah_produk ?? 0))) }} Unit
-=======
                                 {{ number_format((float) ($item->stok ?? $item->jumlah_produk ?? 0)) }} {{ $item->satuan ?? 'Unit' }}
->>>>>>> 50da1609d2998b10154ca9756a5907b1a43f6d69
                             </td>
                             <td class="py-3.5 px-4 text-center">
                                 <div class="flex items-center justify-center space-x-1.5">

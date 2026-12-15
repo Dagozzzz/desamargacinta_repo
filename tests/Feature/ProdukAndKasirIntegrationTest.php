@@ -62,6 +62,8 @@ class ProdukAndKasirIntegrationTest extends TestCase
             'nama_produk'   => 'Ab',
             'harga_jual'    => '0',
             'jumlah_produk' => '-2',
+            'satuan'        => '',
+            'kategori'      => '',
         ]);
 
         $resZeroPrice->assertRedirect(route('master.produk.create'));
@@ -69,6 +71,31 @@ class ProdukAndKasirIntegrationTest extends TestCase
             'nama_produk'   => 'Nama produk jadi minimal 3 karakter.',
             'harga_jual'    => 'Harga jual per unit minimal Rp 1 (tidak boleh 0 atau negatif).',
             'jumlah_produk' => 'Jumlah stok awal produk tidak boleh kurang dari 0.',
+            'satuan'        => 'Satuan unit wajib dipilih, silakan pilih selain "-- Pilih Satuan --".',
+            'kategori'      => 'Kategori produk wajib dipilih, silakan pilih selain "-- Pilih Kategori --".',
+        ]);
+
+        $produk = Produk::create([
+            'nama_produk'   => 'Produk Valid ' . substr(uniqid(), -5),
+            'harga_jual'    => 10000,
+            'stok'          => 5,
+            'jumlah_produk' => 5,
+            'satuan'        => 'Pcs',
+            'kategori'      => 'pangan',
+        ]);
+
+        $resEditEmptySelect = $this->from(route('master.produk.edit', $produk->id_produk))->put(route('master.produk.update', $produk->id_produk), [
+            'nama_produk'   => $produk->nama_produk,
+            'harga_jual'    => '10000',
+            'jumlah_produk' => 5,
+            'satuan'        => '',
+            'kategori'      => '',
+        ]);
+
+        $resEditEmptySelect->assertRedirect(route('master.produk.edit', $produk->id_produk));
+        $resEditEmptySelect->assertSessionHasErrors([
+            'satuan'   => 'Satuan unit wajib dipilih, silakan pilih selain "-- Pilih Satuan --".',
+            'kategori' => 'Kategori produk wajib dipilih, silakan pilih selain "-- Pilih Kategori --".',
         ]);
     }
 
